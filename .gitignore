@@ -1,0 +1,15 @@
+# Local builds
+lean/.lake/
+*.olean
+*.ilean
+*.ir
+*.aux
+*.out
+*.toc
+*.log
+*.synctex.gz
+*.xdv
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

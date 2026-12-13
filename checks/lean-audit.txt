@@ -1,0 +1,46 @@
+'UnitSquare.Distance.exists_real_iff_exists_affineModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Distance.AffineModel.allNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Gaussian.exists_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Gaussian.norms_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Box.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Clear.bounded_of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.NormSquare.commonDenominator_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.NormSquare.norm_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.JetBounds.volume_margin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.JetBounds.volume_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.JetBounds.mesh_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.JetBounds.section_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.JetBounds.intersection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Intersections.scaled_maxRatio_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Intersections.total_projective_degree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Height.finite_exception_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Height.contact_slope_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Height.square_height_or_low_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Descent.uniform_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Descent.some_empty_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Descent.TorsorTest.detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Descent.small_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Decision.Search.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Decision.runList_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitSquare.Reduction.conditional_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitSquare.Reduction.conditional_decision.{u_1, u_2, u_3, u_4} {Curve : Type u_1}
+  {X : UnitSquare.Height.ExceptionData Curve} {Equation : Type u_2} {Model : Type u_3} {Mark : Type u_4}
+  (J : UnitSquare.Height.EquationData Equation) (P : UnitSquare.Height.PlaneData Model Mark)
+  (L : UnitSquare.Reduction.Family X)
+  (hEquation :
+    UnitSquare.Height.LowEquationInput J (fun p => (UnitSquare.Gaussian.coords p).height)
+      UnitSquare.Height.equationBound)
+  (hDescent :
+    UnitSquare.Height.CurveDescentInput J P X (fun p => (UnitSquare.Gaussian.coords p).height)
+      UnitSquare.Height.equationBound (UnitSquare.Height.planeDegreeBound UnitSquare.Height.equationBound)
+      (UnitSquare.Height.descentFactor UnitSquare.Height.equationBound))
+  (hUpper :
+    UnitSquare.Height.UpperContactInput P (UnitSquare.Height.planeDegreeBound UnitSquare.Height.equationBound)
+      (UnitSquare.Height.upperCountConstant (UnitSquare.Height.planeDegreeBound UnitSquare.Height.equationBound)))
+  (hLower :
+    UnitSquare.Height.LowerContactInput P (UnitSquare.Height.planeDegreeBound UnitSquare.Height.equationBound)
+      (UnitSquare.Height.markCountConstant
+        (UnitSquare.Height.planeDegreeBound UnitSquare.Height.equationBound *
+          (UnitSquare.Height.planeDegreeBound UnitSquare.Height.equationBound - 1)))) :
+  UnitSquare.Reduction.procedure UnitSquare.Height.squareHeightBound L = true ↔
+    ∃ x y, UnitSquare.Distance.HasRationalDistances x y

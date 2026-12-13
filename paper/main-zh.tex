@@ -1,0 +1,1388 @@
+% 独立中文稿。使用 XeLaTeX 编译两遍。
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=Microsoft YaHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\linespread{1.16}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs,mathtools}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={GPT and Zhang Yuchi},pdftitle={单位正方形的四有理距离问题}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{假设}
+\numberwithin{equation}{section}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ob}{\mathscr O}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Hiso}{H_{\mathrm{iso}}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\en}{\operatorname{en}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bZ}{\boldsymbol Z}
+\newcommand{\wh}{\widehat}
+\newcommand{\wplus}{+_W}
+\newcommand{\Dop}[1]{D^{[#1]}}
+\newcommand{\lp}{\log^+}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{单位正方形的四有理距离问题\\[5pt]\large 低亏格曲线、条件高度界与判定算法}
+\author{GPT \and Zhang Yuchi}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+我们考察实平面中到单位正方形四个顶点的距离均为有理数的点。在 $\PP^4$ 的带号距离模型上，所有与距离曲面指定开集相交、几何亏格至多为一的几何整曲线，其次数之和小于 $10^{93}$。这个结论无条件成立。证明在两条亏格五曲线的乘积商上计算四十个节点所需的延拓条件，并对长度为 $29$ 的 Witt 向量使用带权交数估计。假设 OpenAI 预印本的单目标阻碍命题及其数值阈值成立，我们给出显式对数高度界，例外仅可能出现在一族固定且可有效列举的有理数域上低亏格曲线的光滑部分。再假设相关 Tate--Shafarevich 群的指定素数主分量有限，便得到终止的判定算法。本文尚未判定这样的点是否存在。
+\end{abstract}
+\tableofcontents
+
+\section{高度与曲线的二分}\label{sec:results}
+
+依次取顶点 $(0,0),(1,0),(1,1),(0,1)$。用 $a,b,c,d$ 表示带号距离，各符号独立选取。距离平方相减给出
+\[
+  2x=a^2-b^2+1,\qquad 2y=a^2-d^2+1.
+\]
+故四距有理迫使坐标有理。顶点到对角顶点的距离无理，因而均可排除。在齐次坐标 $[t:a:b:c:d]$ 下定义曲面 $S$ 及其开集 $S^\circ$ 如下。
+\begin{equation}\label{eq:surface}
+\begin{gathered}
+ a^2+c^2=b^2+d^2,\qquad
+ (a^2-b^2+t^2)^2+(a^2-d^2+t^2)^2=4a^2t^2,\\
+ S^\circ=S\cap\{tabcd\ne0\}.
+\end{gathered}
+\end{equation}
+在 $t=1$ 图中，上述反解把 $S$ 与依次添加四个距离平方根所得的仿射覆盖等同。代入即可恢复各个平方方程。因此 $S^\circ(\QQ)$ 恰为所求点的全体带号提升。对 $x,y$ 不施加任何不等式限制。
+
+全文使用自然对数。有理射影点或有理多项式的高度是将坐标或系数化为本原整数后，最大绝对值的对数。对有理数取 $h(z)=h([z:1])$，另取 $h(\infty)=0$。对正方形问题采用下列特定高度。
+\begin{equation}\label{eq:gauss}
+\begin{gathered}
+ u=(1-\ii)(x+\ii y)-1=C/D,\quad w=(1+\ii)(x-\ii y)-1,\\
+ C,D\in\ZZ[\ii],\quad (C,D)=1,\quad H=\log\max(|C|,|D|).
+\end{gathered}
+\end{equation}
+在有理点处 $w=\bar u$，在代数闭域上 $u,w$ 则是独立平面坐标。顶点坐标对为 $(\eta,\bar\eta)$，其中 $\eta^4=1$。用 $r_\eta$ 表示相应带号距离，有
+\begin{equation}\label{eq:four}
+                2r_\eta^2=(u-\eta)(w-\bar\eta).
+\end{equation}
+
+\begin{theorem}[几何次数界]\label{thm:geom}
+在特征零代数闭域上，令 $\mathcal C$ 为 $S$ 中与 $S^\circ$ 相交且光滑射影正规化的亏格至多为一的全部整射影曲线。则
+\[
+                   \sum_{\Gamma\in\mathcal C}\deg_{\PP^4}\Gamma<10^{93}.
+\]
+存在终止的代数算法，列出它们在 $\overline{\QQ}$ 上的方程。此结论不需要任何算术猜想。
+\end{theorem}
+
+令 $\Ex$ 为 $\mathcal C$ 中自身定义在 $\QQ$ 上的曲线之并。以 $\Ex^{\rm sm}$ 表示这些曲线各自在 $S^\circ$ 内的光滑部分之并。一个点可以在单条分量上光滑，却是整个并集的奇点。
+
+\begin{theorem}[条件高度二分]\label{thm:height}
+假设第~\ref{sec:transfer} 节所述单目标有限阻碍命题 $\Ob$ 连同其阈值成立。对任一四有理距离点及任一组符号，均有
+\[
+            H\le\Hiso\qquad\text{或}\qquad [1:a:b:c:d]\in\Ex^{\rm sm}.
+\]
+整数 $\Hiso$ 由第~\ref{sec:combine} 节的有限递推确定，与点无关。
+\end{theorem}
+
+\begin{theorem}[条件判定]\label{thm:decision}
+除上述 $\Ob$ 外，对 $\Ex$ 中各分量的每条亏格一正规化 $C$，令 $J$ 为其雅可比簇，$m$ 为一个有理超平面截面拉回至 $C$ 后的次数。再假设
+\[
+ \Sha(J/\QQ)[p^\infty]\ \text{对每个素数 }p\mid 2m\ \text{均有限。}
+\]
+则存在一个必停算法判定 $S^\circ(\QQ)$ 是否为空。
+\end{theorem}
+
+完整的 Birch--Swinnerton-Dyer 猜想中的有限性断言蕴含上述主分量有限性。本文未给出正方形问题的肯定或否定答案。高度界远超实际可枚举的规模。下文的“孤立”只表示不在所述曲线分支内，不含局部拓扑意义。
+
+Corvaja、Turchet 与 Zannier 在 \cite[第 6 节，特别是命题 23]{CTZ} 中研究了到四个给定点的距离曲面，并由 Bombieri--Lang 猜想推出其有理点不稠密。仅有不稠密性，仍不能确定孤立点的位置或包含这些点的曲线的算术性质。针对正方形，本文寻求一份固定的有限几何曲线名单，并在其中有理定义曲线的光滑部分之外给出数值界。
+
+\paragraph{方法与来源} Witt 射流、算术阻碍以及投影后比较接触计数的思路来自预印本 \cite{Vojta,ABC}。我们将指定的阻碍命题和显式阈值作为假设，未独立核验该预印本的完整证明。本文给出几何论证、到 $\Ob$ 的归约和高度常数的推导，不需要另行假设有效例外集定理。
+
+关于扭曲 Witt 截面和平移的背景，另见 \cite[TeX 第 6496--6542、6853--7234 行]{Vojta}。同一个辅助截面既可用于几何截交，也给出同时整除恒等式。在算术应用中，我们消去 Witt 分量并控制乘子次数，再用格的短向量得到次数固定、系数相对高度可任意小的方程。这个方程允许随点变化。正规化和方向相反的两个根基计数估计给出高亏格情形下关于方程高度的线性界。其斜率只取决于次数，因而可在最后选取相对高度。
+
+
+\section{覆盖与 Witt 射流}\label{sec:jets}
+
+\subsection{带四十条例外曲线的解消}
+暂在特征异于二的代数闭域上工作。令 $T=\PP^1_u\times\PP^1_w$，有限标记按 \eqref{eq:four} 配对，无穷远与无穷远配对。在每个因子上取四个有限标记一次式的平方根，得到光滑射影覆盖 $C_i$。四个标记处的阶说明这些一次式的平方类独立。群 $G=(\ZZ/2)^4$ 以变号作用，惯性元为四个坐标对合及它们在无穷远处的和。事实上无穷远处各一次式之比均为单位，在完备局部环中可开平方。覆盖次数为 $16$，每个分支纤维有八个点，且
+\[
+  2g(C_i)-2=-32+5\cdot8=8,\qquad
+  2K_{C_i}\sim f_i^*\OO_{\PP^1}(1)
+\]
+这来自 $f_i:C_i\to\PP^1$ 的分歧公式。第二个等式由分歧除子加倍得到。
+
+写 $Z=C_1\times C_2$。由特征分解或次数可见，对角群 $G$ 的不变函数域由四个配对根的乘积在底面函数域上生成，故商与 $S$ 双有理。只有对应标记上方的点对有非平凡稳定子，阶为二。共有 $5\cdot8^2=320$ 个这样的点，各轨道长为八。在局部根参数 $r,q$ 中稳定子以 $(-r,-q)$ 作用，故商面有四十个普通二重点。吹起节点后映至 $T$，得到解消上的态射 $h:X\to T$。取底参数 $x=r^2,z=q^2$，节点方程为 $d^2=xz$，两张图为
+\[
+  (x,y),\quad z=xy^2,\ d=xy,\ y=q/r,
+  \qquad (z,y'),\quad x=z(y')^2,\ d=zy',\ y'=r/q .
+\]
+两个不同标记相遇时是两次独立开方。去掉所有标记后，$h$ 是群为 $(G\times G)/G$ 的十六次有限 étale 覆盖。在余维一处，商面的二倍典范除子是 $2K_T$ 加十条标记线的拉回。解消保持典范类，这也可由 $dx\wedge dz/(2d)$ 拉回为 $dx\wedge dy$ 看出。因此 $2K_X\sim h^*\OO_T(1,1)$。下文所有偶数典范扭曲均用底面拉回的线性化。奇素数处取互异标记的非分歧提升时可用相同局部图作这些构造。无穷远处可取一个固定根的倒数为参数，因而独立变号保持根图至多相差符号。
+
+具体地，令 $T^\circ$ 为十条标记线的补集。在 $T^\circ$ 上有同构 $h^{-1}(T^\circ)\simeq S^\circ$。设 $\rho_\eta,\rho'_\eta$ 为配对根。自由开方基中的不变单项式恰为 $\prod_\eta(\rho_\eta\rho'_\eta)^{\epsilon_\eta}$，其中 $\epsilon_\eta\in\{0,1\}$。选定 $\sqrt{2}$ 后，生成元 $\rho_\eta\rho'_\eta/\sqrt{2}$ 恰满足 \eqref{eq:four}。
+
+\subsection{两种过滤}\label{sec:filtration}
+令 $k=\overline{\FF}_p$，$W_s$ 为 $k$ 上长度 $s$ 的 $p$-典型 Witt 环概形，分量编号为 $0\le j<s$。环运算用鬼分量多项式 $\sum_{j=0}^i p^j X_j^{p^{i-j}}$ 所规定的整式运算法则模 $p$ 约化得到 \cite{Witt}。标量多项式指各分量的普通多项式。粗体字母或上下文指明 $W_s$ 中的环运算。我们采用两种分次和平移记号
+\begin{equation}\label{eq:weights}
+\begin{gathered}
+ \wt X_j=p^j,\quad \en X_j=jp^j,\quad P=p^{s-1},\\
+ F(X\wplus U)=\sum_\alpha \Dop{\alpha}F(X)\,U^\alpha .
+\end{gathered}
+\end{equation}
+第二种分次称为能量。在 $X$ 处的权指标指 $U$ 中非零项的最小权，零多项式取 $+\infty$。截至 $b$ 的射流保留权 $\le b$ 的项。多个向量时权相加。
+
+用 $[z]$ 表示 Teichmüller 向量，$E_j(z)$ 表示只有第 $j$ 分量为 $z$ 而其余为零的向量。恒等式
+\[
+ X=\sum_j E_j(X_j),\quad
+ E_i(x)E_j(y)=E_{i+j}(x^{p^j}y^{p^i}),\quad
+ [z]E_j(y)=E_j(z^{p^j}y)
+\]
+在特征 $p$ 下成立，超出长度的项为零。这些公式由 Witt 运算中的移位算子和 Frobenius 得到。故前 $i$ 项为零的向量所成的理想相乘时下标相加。加法的第 $j$ 分量只用不高于 $j$ 的分量，联合权齐次次数为 $p^j$。用 $[z]$ 缩放可见乘法对每个因子分别有该齐次次数。由单分量公式和加法，任意环多项式的第 $j$ 个输出能量至多为 $jp^j$。对普通次数 $e$ 的环多项式，权次数至多为 $ep^j$。因此代入保持能量上界。若环多项式在中心为零，则平移后其第 $j$ 分量的指标至少为 $p^j$。事实上在环中展开差式，每一项至少有一个增量因子，故每个乘积在第 $j$ 分量中对增量的权至少为 $p^j$，加法保持这个下界。
+
+\subsection{提升模型上的射流多项式}
+对 $W_s(k)$ 上的光滑概形，在特殊纤维上工作。在 étale 坐标图中把坐标的正编号分量当作自由变量。由首分量映射的核幂零及形式 étale 性，这描述了给定基点后的提升。第 $j>0$ 分量的换元等于低分量的多项式加上第 $j$ 分量的线性项，线性矩阵为底坐标变换的雅可比矩阵逐项取 $p^j$ 次幂。因为 $W_{j+1}$ 的末分量理想平方为零，标量在其上的作用是首分量的该次幂。隐式 étale 图可逐层用这个可逆矩阵解出。由环运算归纳，低项的能量至多为 $jp^j$。同样的论证适用于态射和单位的求逆。
+
+从而，系数为底上正则函数、能量 $\le t$ 的正分量多项式定义了局部自由层 $\JJ_t$。从最高分量起按各层总指数向量作字典序过滤。保留刚才算出的线性部分，可知逐次商是各层 $(\mathrm{Frob}^j)^*\Omega^1$ 的对称幂的张量积。在光滑曲线上这些商为典范丛的非负次幂。故在亏格至多一的光滑射影曲线上，扭以负次数线丛的射流多项式必为零。对一个给定的正则多项式表达式，只需要在有限图册上取某个有限能量上界。在两条曲线的乘积上还可按每一层两侧各自的指数细化过滤。下文将同时使用这两个事实。
+
+
+\section{长度二十九的截面}\label{sec:section}
+
+第~\ref{sec:section}、\ref{sec:intersection} 节固定下列数值。
+\begin{equation}\label{eq:scale}
+\begin{gathered}
+ s=29,\quad m=s-1,\quad A=640\cdot10^{16},\quad
+ t=AP,\quad \lambda=t/640,\\
+ t_0=t/2,\qquad \lambda_0=\lambda/2,\qquad \xi=1/640 .
+\end{gathered}
+\end{equation}
+整数 $\lambda_0$ 为偶数。相对于 $P$ 固定这个尺度，可让同一构造适用于后面的算术论证。
+
+\begin{proposition}\label{prop:section}
+对于每个充分大的奇素数和上述提升模型，存在非零截面
+\[
+  \sigma\in H^0(X,\JJ_t\otimes h^*\OO_T(-\lambda/2,-\lambda/2))
+\]
+在剩余变号群下不变。
+\end{proposition}
+
+\begin{proof}
+先在 $Z$ 上计数，暂不取不变量。对正分量多指标 $I$ 置 $w(I)=\sum_{j=1}^m p^j I_j$，$e(I)=\sum_{j=1}^m jp^j I_j$。记满足 $e(I)+e(J)\le t_0$ 的指标对个数为 $N_0$。下文所有计数均附带该能量限制。$\JJ_{t_0}(-\lambda_0K_Z)$ 的过滤线商为
+\[
+       K_{C_1}^{w(I)-\lambda_0}\boxtimes K_{C_2}^{w(J)-\lambda_0}.
+\]
+置 $a=w(I)/t_0$，$b=w(J)/t_0$，用 $\EE_0$ 表示格点上的均匀平均。由 $\chi(K_{C_i}^l)=8l-4$、Künneth 公式和 Serre 对偶，有
+\begin{equation}\label{eq:rr}
+\frac{h^0}{64t_0^2N_0}\ \ge\
+ \EE_0\!\left[\left(a-\xi-\frac1{2t_0}\right)
+              \left(b-\xi-\frac1{2t_0}\right)\right]
+       -\left(\xi+\frac9{8t_0}\right)^2.
+\end{equation}
+事实上 $h^0\ge\chi-h^2$。对非负次数的线丛用次数加一估计截面维数，每个商对 $h^2$ 的上界至多贡献 $(8(\lambda_0+1)+1)^2$。过滤的不等式来自上同调长正合列。
+
+\paragraph{局部条件} 在 $320$ 个点的每一点取第~\ref{sec:jets} 节的根图和来自底面的标架。把系数按 $r_0,q_0$ 形式展开。在两个独立的 Teichmüller 缩放下，双次数 $(B_1,B_2)$ 的块由如下项构成
+\[
+ r_0^{B_1-w(I)}q_0^{B_2-w(J)}r_+^I q_+^J,\qquad
+             w(I)\le B_1,\quad w(J)\le B_2,
+\]
+其中 $+$ 表示正分量。一种选择是令全块为零，每个这样的指标对至多花费一个条件。另一种选择使用解消图 $x=r^2,y=q/r$。先将 $r_0$ 可逆化，再代入
+\[
+ \boldsymbol r=[r_0]\big([r_0]^{-2}\boldsymbol x\big)^{1/2},\qquad
+ \boldsymbol q=\boldsymbol r\boldsymbol y .
+\]
+括号内的单位取首分量为一的平方根。其高分量通过逐次除以 $2$ 解出，是 $x_j/r_0^{2p^j}$ 的多项式，第 $j$ 分量的能量至多为 $jp^j$。提出 $r_0^{B_1+B_2}$，再用对 $\boldsymbol y$ 的齐次性，所得项均形如
+\[
+ r_0^{B_1+B_2-2w(I')}y_0^{B_2-w(J')}x_+^{I'}y_+^{J'},\quad
+  w(J')\le B_2,\qquad e(I')+e(J')\le t_0.
+\]
+输出指数可以不同于输入。若 $B_1<B_2$，先交换两个根。因此若只消去极项，所需条件数至多为
+\begin{equation}\label{eq:cost}
+ \#\{(I,J):\,2w(I)>B_1+B_2,\ w(J)\le\min(B_1,B_2)\}.
+\end{equation}
+
+平方之前就可以逐块选择。例外曲线泛点处 $y_0$ 为单位，另一图满足 $\boldsymbol x'=\boldsymbol x\boldsymbol y^2$，$\boldsymbol y'=\boldsymbol y^{-1}$，$q_0=r_0y_0$。故 $k(y_0)[[r_0]]$ 与 $k(y'_0)[[q_0]]$ 是底下完备离散赋值环的同一二次扩张。正分量的两个方向换元均整，给定首分量的平方根唯一。每个块在任一图正则，就在另一图的相应泛点正则。在第一张图中，对固定单项式 $x_+^{I'}y_+^{J'}$ 的 $r_0^d$ 项有贡献的块必须满足 $B_1+B_2=d+2w(I')$。满足此式的块只有有限个。能量界又保证输出单项式只有有限个，故可在完备离散赋值环中逐系数求和。只有 $B_1+B_2<2t_0$ 时才可能有极项。
+
+\paragraph{条件计数} 置 $h_*=1/15$，$L_*=\lfloor 2h_*t_0\rfloor$。在 $B_1+B_2\le L_*$ 时令全块为零，其余情形施加 \eqref{eq:cost}。对非负整数 $l$ 取 $T(l)=\binom{l+2}{2}$，负整数时取零。固定权对 $a'=w(I),b'=w(J)$，对一个点的条件数上界贡献为
+\[
+ T(L_*-a'-b')+T(2a'-1-2b')-T(\min(L_*,2a'-1)-2b').
+\]
+这是因为后两个三角形中两个坐标都至少为 $b'$。除以 $t_0^2$，用面积替代各三角形的格点数。各边长至多 $2t_0$，取整误差至多二，故每个三角形的误差至多 $20/t_0$。所得函数为
+\[
+ c(a,b)=\tfrac12(2h_*-a-b)_+^2+2(a-b)_+^2
+                 -2(\min(a,h_*)-b)_+^2,\quad z_+=\max(z,0).
+\]
+
+为作积分比较，用 $\EE$ 表示单纯形 $x_j,y_j\ge0$、$\sum(x_j+y_j)\le1$ 上的均匀概率平均，此时 $a=\sum x_j/j$，$b=\sum y_j/j$。第 $j$ 层两个方向的格距均为 $jp^j/t_0$。以各格点为下角的盒子覆盖原单纯形，并包含在它的 $1+\delta$ 倍放大之内，其中
+\[
+ \delta=2\sum_{j=1}^{28}jp^j/t_0\le 1624/A<3\cdot10^{-16},
+                 \qquad (1+\delta)^{56}-1<10^{-13}.
+\]
+在 $[0,2]^2$ 上，$a,b,ab$ 和 $c$ 的三项各自的绝对值均不超过十，关于最大范数的 Lipschitz 常数均不超过三十。取整与多余体积使每个平均值改变不到 $60\delta+20\cdot10^{-13}<10^{-10}$。令 $e_{\rm vol}=(1+\delta)^{56}-1$，归一化后的总误差不超过
+\[
+ (1+2\xi+15)(20e_{\rm vol}+60\delta)+306/t_0<10^{-7}.
+\]
+其中 $300/t_0$ 来自三项三角形误差和因子 $320/64=5$，其余 $6/t_0$ 来自 \eqref{eq:rr} 中有限 $t_0$ 的修正。此估计对 $p$ 一致。施加全部条件后归一化维数至少为
+\begin{equation}\label{eq:margin}
+ \mathfrak d-10^{-7},\qquad
+ \mathfrak d=\EE(ab)-2\xi\EE a-5\EE c(a,b).
+\end{equation}
+
+
+\paragraph{余量的精确复算} 置 $k_0=2m+1$，$H_m=\sum_{j=1}^m1/j$，$S_m=\sum_{j=1}^m1/j^2$，$c_i=(-1)^i\binom mi$。添入余量坐标后在单纯形上积分得到
+\[
+ \EE a=\frac{H_m}{k_0},\qquad \EE(ab)=\frac{H_m^2}{k_0(k_0+1)},\qquad
+ 2\EE(a-b)_+^2=\EE(a-b)^2=\frac{2S_m}{k_0(k_0+1)}.
+\]
+对 $u,v\ge0$，联合分布为
+\[
+ F(u,v)=\Pr(a\le u,b\le v)
+      =\sum_{i,j=0}^m c_i c_j(1-iu-jv)_+^{2m}.
+\]
+为证明此式，把单纯形坐标乘以独立的形状参数 $k_0$、率参数一的伽马变量 $R$。由总和与比例的换元知，所得坐标为相互独立的单位指数变量。因此 $Ra,Rb$ 独立，且各自的分布函数为 $(1-e^{-x})^m$。该概率测度的拉普拉斯变换为 $\prod_{j=1}^m j/(j+z)$，与相应的加权指数变量和相同。所给公式在两轴上为零，任一坐标超过一后对该坐标为常数。其混合导数给出单位正方形上的有限符号测度。将该测度按 $R$ 随机放大，得到相同联合分布，因为积分给出 $\EE(1-c/R)_+^{2m}=e^{-c}$（$c\ge0$）。各混合矩除以 $R$ 的相应矩后可知放大前各混合矩也相等。再用正方形上多项式的稠密性即证。
+
+为便于复算，令 $f(z)=z_+^{k_0+1}$，$z_i=1-ih_*$，用差商记号，重合节点按导数取值。写
+\[
+ D(i,j)=\frac{f[1,z_i,z_j]}{k_0(k_0+1)},\qquad D(0,0)=\tfrac12 .
+\]
+在单位三角形上逐次积分两次，$(1-ih_*u-jh_*v)_+^{2m}$ 的积分等于 $D(i,j)$。在第一象限 $u+v\le 2h_*$ 上积分 $F$，并在 $0\le v\le u\le h_*$ 上积分 $4(\Pr(b\le v)-F(u,v))$。交换积分次序可见二者分别为 $\EE c$ 的首项和扣减量。故
+\[
+\begin{aligned}
+ I_1&=4h_*^2\sum_{i,j=0}^m c_i c_jD(2i,2j),\\
+ I_2&=-4h_*^2\sum_{i=1}^m\sum_{j=0}^m c_i c_jD(i,i+j),\\
+ \EE c&=I_1+\frac{2S_m}{k_0(k_0+1)}-I_2 .
+\end{aligned}
+\]
+具体地，对 $i>0$ 取 $d_i=(1-f(z_i))/(ih_*)$，另取 $d_0=k_0+1$。当 $i\ne j$ 时 $D$ 的分子为 $(d_i-d_j)/((j-i)h_*)$，当 $i=j>0$ 时为 $(d_i-f'(z_i))/(ih_*)$。代入 $m=28$ 并清分母即得以下有理数核验式。
+\[
+\begin{gathered}
+ 8707222<10^{11}I_1<8707224,\qquad
+ 17235410<10^{11}I_2<17235413,\\
+ 66795862231873677<10^{22}\mathfrak d<66795862231873678.
+\end{gathered}
+\]
+特别地，\eqref{eq:margin} 严格为正。
+
+\paragraph{下降} 这些条件在两组变号下稳定。变号置换各点，给各块乘以符号，选图规则不变。因 $p$ 为奇数，剩下的非零空间含有公共特征向量。其平方非零，能量至多为 $t$，在 $G\times G$ 下不变。去掉不动点后，由射流提升的唯一性沿对角 étale 商下降。在各例外曲线泛点，平方在上述二次扩张中整，且在 $r_0\mapsto-r_0$ 下不变。故只含非负偶数次幂，在 $x_0=r_0^2$ 中整。在完备离散赋值环中整蕴含在原环中整。正规性和局部自由性使下降截面跨余维二延拓，并保有所需扭曲与剩余群不变性。
+\end{proof}
+
+\subsection{满足十五种整除的多项式}\label{sec:div}
+用两对独立的 Witt 齐次坐标 $(C,D),(C',D')$。用已选提升系数置 $U_\eta=C-\eta D$，$U'_\eta=C'-\bar\eta D'$，另置 $U_\infty=D$，$U'_\infty=D'$。涉及某个标记的代入时，用其一次式作一坐标，另配一坐标使行列式为单位。
+
+\begin{lemma}\label{lem:poly}
+存在非零标量多项式 $F$，能量至多为 $t$，权双次数为 $(d,d)$，其中 $d=5t-\lambda/2$。将任一对坐标乘以常 Witt 单位，使 $F$ 乘以该单位首分量的 $d$ 次幂。对五个标记中的任一个，下列三种代入
+\begin{equation}\label{eq:three}
+ U_j=G^2Y,\qquad U'_j=G^2Y',\qquad (U_j,U'_j)=(GY,GY')
+\end{equation}
+分别使 $F$ 被 $G_0^{2t}$ 整除。未指定的坐标与余因子均为自由变量。对每个标记向量，在相应坐标中其最低权次数至少为 $t$。
+\end{lemma}
+
+\begin{proof}
+在标记之外，$\sigma$ 进一步下降到底面 $T$。标记线的泛点处，逆换元只有一次开方 $\boldsymbol r^2=\boldsymbol x=[r_0]^2+N$，$N_0=0$。略去高于 $j$ 的分量，有
+\[
+ \boldsymbol r=[r_0]+\sum_{i=1}^j \binom{1/2}{i}N^i[r_0]^{1-2i}.
+\]
+各系数在奇素数处整。乘以 $[r_0]^{2j-1}$ 清掉截至第 $j$ 分量的极点，故第 $j>0$ 分量极阶至多为 $(2j-1)p^j$。由能量界，覆盖上极阶至多为 $2t$，底面至多为 $t$。乘入截面 $\big(\prod_j U_{j,0}U'_{j,0}\big)^t$，跨余维二延拓后得到扭以 $\OO_T(d,d)$ 的正则射流截面。拉回到两对齐次坐标时，任一对首分量同时为零的缺失集余维为二，故得到多项式。换标架给出缩放律，Teichmüller 单位给出双次数。局部代入保持能量界。
+
+在每种代入的 $G_0=0$ 泛点，补坐标分母 $V,V'$ 和其余标记均为单位。第一种代入中 $U_j/V$ 的根为 $G\sqrt{Y/V}$。另一种单侧代入与此对称。共同代入时置
+\[
+ \boldsymbol x=GY/V,\quad \boldsymbol z=GY'/V',\qquad
+ \boldsymbol y=\sqrt{(Y'/V')/(Y/V)} .
+\]
+在开单位根所需的非分歧扩张上，等式 $\boldsymbol z=\boldsymbol x\boldsymbol y^2$ 在闭点也成立，无须消去 $G$。该扩张保持 $G_0$ 的赋值。原截面整，乘入的因子在三种情形中均贡献 $2t$ 阶，得到多项式环中的整除。最后取 $Y=1$，逐层提升可见平方映射在 Witt 单位上支配。关于 $U_j$ 的非零最低权部分仍非零，次数翻倍后必须至少为 $2t$。另一侧同理。
+\end{proof}
+
+
+\section{带权截交与几何次数界}\label{sec:intersection}
+
+先给出也适用于多个向量的投影估计。本小节长度 $s$ 任意。令 $W=W_s^r$，$n=rs$，$\pi:W\to\AAf^r$ 只保留首分量。按分量编号 $j$ 递增排列坐标，同层任选固定次序。局部权 $l_j$ 和全局权 $v_j$ 用下列两种选择，第一种适用于任意 $r$，第二种用于 $r=1$。
+\begin{equation}\label{eq:lv}
+ (l_j,v_j)=(p^j,p^j)\quad\text{或}\quad
+ (l_j,v_j)=\big((s+2-j)p^j,(1+100j)p^j\big).
+\end{equation}
+以 $\iota_l(F;x)$ 表示用 $l$ 计算的平移指标。由原权的联合齐次性，且第 $j$ 分量只用不高于 $j$ 的分量，加法相对于输出分量不降低局部权、不提高全局次数。双重平移后取系数，由结合律得
+\[
+ \iota_l(\Dop{\alpha}F;x)\ge\iota_l(F;x)-l(\alpha),\qquad
+ \deg_v\Dop{\alpha}F\le\deg_v F .
+\]
+
+\begin{proposition}\label{prop:inter}
+设 $F\ne0$ 的 $v$-次数 $\le D$，$D>0$。给定 $0=a_0<a_1<\cdots<a_n$，令 $R_c$ 为最小的 $c$ 个比值 $v_j/l_j$ 的乘积，多个向量时计入重复。置
+\[
+ L_c=R_c\prod_{i=0}^{c-1}(a_c-a_i),\qquad
+ M=\max_{1\le c\le n}D^c/L_c.
+\]
+若 $p>2M$，则所有 $\iota_l(F;x)\ge a_n$ 的点的基投影落在若干真闭不可约子簇的并中，这些子簇的总次数至多为 $M$。单向量时互异基值至多有 $M$ 个。
+\end{proposition}
+
+\begin{proof}
+可设 $F$ 非常数。对整子簇 $Y\subset W$，以幂换元 $x_i=y_i^{v_i}$ 后的概形原像的普通次数为 $\delta_v(Y)$，此处按单个坐标编号。保留全部泛点重数。此映射有限自由，基为 $0\le a_i<v_i$ 的单项式 $y^a$。在泛点平坦拉回合成列可知，$Y$ 上的重数 $\mu$ 在上方各分量上的贡献总和恰为 $\mu\delta_v(Y)$。故普通仿射 Bézout 定理说明，用 $v$-次数至多 $D$ 的方程适当截交，次数至多乘以 $D$。在删去闭集后取其余分量的闭包，此界仍成立，因为删除至多舍去一些分量。这里及下文采用光滑环境空间中的适当交重数 \cite{Fulton}。
+
+若大小为 $\dim Y$ 的坐标组 $J$ 在 $Y$ 上代数独立，则
+\begin{equation}\label{eq:hilbert}
+ \delta_v(Y)\ge\prod_{i\notin J}v_i .
+\end{equation}
+事实上若 $h(R)$ 是 $k[Y]$ 中权 $\le R$ 的过滤维数，由自由基中单项式唯一带余分解，拉回后普通过滤维数恰为 $\sum_a h(R-|a|)$。置 $d=\dim Y$，单独计算独立坐标的单项式就有首项 $R^d/(d!\prod_{j\in J}v_j)$。将其总和与 $\delta_v(Y)R^d/d!$ 比较即得。若 $J$ 中的基坐标构成 $k(\overline{\pi Y})$ 的超越基，则 \eqref{eq:hilbert} 右端还可乘 $\deg\overline{\pi Y}$。只需以基像闭包的整个坐标环及其普通过滤取代这些基坐标的多项式环。其他已选坐标在其分式域上仍独立。因所有基权均为一，将其 Hilbert 多项式对其余单项式求和，就使首项乘上该因子。
+
+令 $\partial_{a,j}$ 为向量 $a$ 的第 $j$ 分量线性增量所给的不变导子。由三角性，其首个非零方向恰是该坐标。对 $j<s-1$ 有
+\begin{equation}\label{eq:pcurv}
+                     \partial_{a,j}^{\,p}=\partial_{a,j+1}.
+\end{equation}
+在特征 $p$ 下该迭代仍是不变导子。由齐次性及各向量的独立性，它在原点的值只可能出现在指定分量。在低于 $j$ 的分量均为零的子群上，截至第 $j+1$ 分量，由第二个 Witt 加法公式导子为 $\partial_z-z^{p-1}\partial_y$。其 $p$ 次迭代把 $y$ 送到 $k$ 中的 $-(p-1)!=1$。这就证明了 \eqref{eq:pcurv}。
+
+以 $g_1=F$ 开始。达到余维 $c$ 时，若分量 $Y$ 泛点的指标至少为 $a_c$，就在该分量停止。每个未停止分量泛点处，都有一个 $l(\alpha)<a_c$ 的导数非零，故这些导数的一个一般线性组合 $g_{c+1}$ 可同时对全部未停止分量作适当截交。第 $c$ 层的循环是在之前删项后留下的开集上由 $g_1,\ldots,g_c$ 适当截交得到的。先去掉停止分量，再作下一步截交。在已停止分量的泛点 $\eta_Y$ 处，已用的式子构成参数系，对应的循环重数为
+\[
+       \mu_Y=\operatorname{length}
+       \bigl(\OO_{W,\eta_Y}/(g_1,\ldots,g_c)\bigr).
+\]
+高指标点或已被停止分量覆盖，或被每步截交保留。到余维 $n$ 时余下的高指标点均停止。
+
+在余维 $c$ 的停止分量 $Y$ 上，按既定顺序在泛点切空间上贪心选择独立的坐标微分。因 $k$ 完美，所得下标集 $J$ 对应的坐标为超越基。任一非零切向量的首个非零坐标均在 $J$ 内。故补集 $I$ 对应的不变方向构成法向基。更一般地，取任一此类不变方向法向基，下标集记为 $I'$。只沿这些分量平移泛点，便将完备局部环等同于 $k(Y)[[z_i:i\in I']]$。事实上局部同态在剩余域上为恒等，且由法向基条件及泛点光滑性在余切空间上为同构。正则性使伴随分次环均为对称代数，故每一级截断均同构，再取完备化即得。
+
+对 $0\le i<c$，$g_{i+1}$ 的局部 $l$-阶至少为 $a_c-a_i$。在法变量中代入 $z_j=y_j^{l_j}$ 后普通阶至少为这些下界。若参数 $g\in\mathfrak m^e$ 使维数降一，所得重数至少为原重数的 $e$ 倍，因为模 $\mathfrak m^q$ 后乘 $g$ 的像长至多为 $\operatorname{length}(R/\mathfrak m^{q-e})$。对大 $q$ 比较 Hilbert--Samuel 多项式即可。逐次应用再除以换元的自由秩，得到局部交长界
+\begin{equation}\label{eq:length}
+          \mu_Y\ge\frac{\prod_{i<c}(a_c-a_i)}{\prod_{j\in I'}l_j}.
+\end{equation}
+取 $I'=I$，结合 \eqref{eq:hilbert} 得 $\mu_Y\delta_v(Y)\ge L_c$。
+
+记 $K=k(Y)$、$L=k(\overline{\pi Y})$，把 $J$ 分成基坐标 $J_0$ 和正分量 $J_+$。因 $K/L(J_+)$ 是代数扩张，可以把 $J_0$ 扩充成 $L/k$ 的超越基，再只用 $J_+$ 中的坐标补成 $K/k$ 的超越基。若 $|J_0|<\operatorname{trdeg}_k L$，则至少将一个正分量换为权一的基坐标。在 \eqref{eq:hilbert} 中新下界至少增大 $p$ 倍，而 \eqref{eq:length} 仍用旧法向基。这与该层的总次数上界 $D^c$ 矛盾。这个论证也包括不可分投影。因此可计入因子 $\deg\overline{\pi Y}$。若 $Y$ 支配基，则所有基坐标均在 $J$ 中。至少一个基分量不变导子不切于 $Y$，否则这些导子及其迭代都保持其素理想。由 \eqref{eq:pcurv}，整个环境切空间将切于真子簇。将这个不切的方向换入法向基，换出其法向表示里系数非零的某个正分量。因 $j>0$ 时 $l_j/l_0\ge p/2$，\eqref{eq:length} 的下界至少再增大 $p/2$ 倍，仍不可能。
+
+令 $B_c,C_c$ 分别为含交长的整层和停止部分的带权次数。则 $B_1\le D$，$B_{c+1}\le D(B_c-C_c)$，故 $\sum C_c/D^c\le1$。所用各像闭包的次数之和至多为 $\sum C_c/L_c\le M$。命题得证。
+\end{proof}
+
+
+例如第一组权取 $a_i=iT/n$，则 $L_c=c!(T/n)^c$。特别地，在 $p$ 充分大时，指标 $>T$ 的各点的基投影满足一个次数至多为下式的非零基方程
+\[
+                     \sum_{c=1}^n c\,c!\,(nD/T)^c .
+\]
+这里放宽为和式界，并把每个像闭包一般线性投影到比自身维数多一的空间，再拉回超曲面方程。由一般线性截面计数可见投影不增次数。算术应用还需要一个有乘子次数控制的实际恒等式。
+
+\subsection{只平移一个因子}
+任取 $\mathcal C$ 中曲线在 $T$ 上的有限多个不同像。对每个像取其一条提升的正规化 $Y$ 作为见证。到开覆盖的态射由真性延拓到 $X$。两个投影都必须非常值。若一个恒定，由于曲线与 $S^\circ$ 相交，该常数不可能是标记。若另一投影非常值，由 \eqref{eq:four} 它将提升至亏格五的 $C_i$，与 Riemann--Hurwitz 公式矛盾。两边均恒定则四距也恒定。
+
+将这个有限图表扩散到有限生成的整 $\ZZ$-代数上，必要时先作有限域扩张。局部化使光滑射影曲线、态射、互异的几何整像及其双次数均保持。在特征零时各投影和见证到像的映射在稠密光滑开集上有限 étale。扩散其有限表示并在这些开集上逆转判别式，缩小底后可保留这样的开集及相同次数。由特征零的泛光滑性再作局部化，可令底在 $\ZZ$ 上光滑。其像含 $\Spec\ZZ$ 的稠密开集。故可对任意充分大的 $p$ 特化到 $k$，并由底的光滑性把整个图表提升到 $W_s(k)$。这个选择次序也适用于原先定义在超越扩域上的曲线。
+
+以 $d_u,d_w$ 表示 $Y$ 上的投影次数，先取 $d_u\ge d_w$ 的情形。在去掉标记的开集上，用线丛的有限图标架，对 $\sigma$ 作平移
+\[
+ \boldsymbol w\longmapsto\boldsymbol w+P_4(\boldsymbol w)\Delta,
+ \qquad P_4(W)=\prod_{\eta^4=1}(W-\bar\eta).
+\]
+这里的多项式使用提升后的标记及环运算。每个有限标记参数都乘以在 $\Delta=0$ 时等于一的形式单位。在无穷远处写 $\boldsymbol v=1/\boldsymbol w$，则
+\[
+ \boldsymbol v'=\boldsymbol v
+ \left(1+\frac{\Delta}{\boldsymbol v^3}
+                \prod_{\eta^4=1}(1-\bar\eta\boldsymbol v)\right)^{-1}.
+\]
+各分量取 $\Delta_j=v_0^{l_j}Z_j$，用 \eqref{eq:lv} 第二组权。这相当于在环中将单分量乘以 $[v_0]^{s+2-j}$。把该因子写成 $(\boldsymbol v-N)^{s+2-j}$ 展开，其中 $N_0=0$。含 $N$ 的次数至少为 $s-j$ 的项均消去该分量。余项都含 $\boldsymbol v^3$，故同时缩放后 $\Delta/\boldsymbol v^3$ 正则。
+
+根参数乘以上述单位的近一平方根。在 $z=xy^2$ 图中，$z$ 乘单位时 $y$ 乘其平方根，$x$ 乘单位时 $y$ 乘其逆平方根。另一图交换处理。其余坐标由 étale 性唯一提升。第二因子上 $\OO(-\lambda/2)$ 的标架满足 $e_\infty=v_0^{\lambda/2}e_{\rm fin}$。把平移后的有限图系数写回原来的无穷远标架引入因子 $(v'_0/v_0)^{\lambda/2}$，逐分量缩放后它是形式单位。因此取 $\Delta^\alpha$ 的系数时，在无穷远容许 $l(\alpha)$ 阶极点就得到正则射流多项式。其线丛为
+\[
+                 h^*\OO_T(-\lambda/2,-\lambda/2+l(\alpha)).
+\]
+在 $Y$ 上该丛的次数至多为 $(l(\alpha)-\lambda)d_w$，当 $l(\alpha)<\lambda$ 时严格为负。每个系数能量有限，因为形式求逆和开方在给定阶只用有限次正则运算。由第~\ref{sec:filtration} 节，这些系数在 $Y$ 的一切射流上消失。
+
+\subsection{纤维计数}\label{sec:fibers}
+在引理~\ref{lem:poly} 中令两个分母为一，再固定一般的第一份 Witt 向量 $\boldsymbol u$。由缩放律和稠密性，所得 $F_1(\boldsymbol w)$ 非零。由第二分母的最低次数知其权次数 $\le d-t\le4t$，能量 $\le t$。在标记之外，它与 $\sigma$ 的局部表达式相差一个单位。还可选 $u_0$ 使本组不同像的纤维彼此不交、避开标记并落在上述 étale 开集。此条件与 $F_1\ne0$ 都给出仿射 Witt 空间上的非空开集，可同时实现。每条像 $B$ 在这样的纤维上恰有 $\deg_B u$ 个不同的 $w$ 值。由见证到第一直线投影的形式 étale 性，每个纤维点均可在见证上按指定的 $\boldsymbol u$ 提升。每个所得的 $\boldsymbol w$ 处，$F_1$ 的加法 $l$-指标至少为 $\lambda$。事实上，由齐次性和分量顺序，将增量乘固定单位 $P_4(\boldsymbol w)$ 或其逆均不降 $l$-权。表达式乘形式单位也保持指标。
+
+取 $a_i=\lambda(i/29)^5$ 和 $D=104t$ 应用命题~\ref{prop:inter}，因为 $\deg_v F_1\le\deg_{\wt}F_1+100\deg_{\en}F_1$。为留取整余量使用 $D/\lambda\le66560.1$。比值 $v_j/l_j$ 递增，故得到固定上界
+\begin{equation}\label{eq:M}
+ M_*=\max_{1\le c\le29}
+ \frac{665601^c\,29^{5c}\prod_{j=0}^{c-1}(31-j)}
+ {10^c\prod_{i=0}^{c-1}(c^5-i^5)\prod_{j=0}^{c-1}(1+100j)}.
+\end{equation}
+一开始即可选 $p>2M_*$。将这 $29$ 个分数交叉相乘得最大值在 $28$，且 $3164\cdot10^{89}<32M_*<3165\cdot10^{89}$。因此本组不同底面像的较大投影次数之和 $\le M_*$。见证上两个投影次数与像的正规化上对应次数相比，同乘一个覆盖次数。对余下组交换两个因子，得到
+\[
+ \sum_{\text{不同的像 }B}(\deg_B u+\deg_B w)\le4M_* .
+\]
+由无标记处的覆盖可知，同一像上方不同提升的覆盖次数之和至多为 $16$。在提升的正规化上，由 $[1:a:b:c:d]$ 给出的态射可知，\eqref{eq:surface} 中的次数等于四个距离函数极点除子逐点最大值的次数。根据 \eqref{eq:four}，该最大值至多为 $u,w$ 的极点除子之和的一半。因此总次数至多为 $16\cdot4M_*/2<10^{93}$。这个估计对任意有限组均成立，故同时适用于全部曲线。第~\ref{sec:decision} 节的列举步骤将完成定理~\ref{thm:geom}。
+
+
+\section{带乘子次数界的消元}\label{sec:elim}
+
+下一个恒等式用于两个 Witt 向量。它细化了 \cite[TeX 第 3394--3532 行]{Vojta} 的分量消元方法，用一个行列式同时消去两个最高分量。以下标量多项式的次数除另有说明外均采用 \eqref{eq:weights} 中的原权。
+
+\begin{lemma}\label{lem:elim}
+设 $W_s^2$ 上的 $F\ne0$ 次数 $\le aP$，其中 $a$ 为正整数。定义
+\[
+ a_0=a,\qquad a_{i+1}=\binom{a_i+2}{3},\qquad
+                 A_s(a)=a_{s-1}.
+\]
+当 $p>\max_{0\le i<s-1}\binom{a_i+2}{2}$ 时，有恒等式
+\begin{equation}\label{eq:ideal}
+ B(X_0^P)=\sum_\alpha R_\alpha(X)\Dop{\alpha}F(X),\qquad
+                0\ne B\in k[T_1,T_2],
+\end{equation}
+其中 $B$ 的普通次数 $\le A_s(a)$，$\wt(\alpha)\le3(s-1)P$，且 $\deg R_\alpha\le(A_s(a)-a+2(s-1))P$。首分量逐项取幂。长度为一时无素数限制。
+\end{lemma}
+
+\begin{proof}
+若 $s=1$，取 $B=F$。否则以 $Y$ 表示最高层的两个分量，$U$ 表示其余分量，置 $K=k(U)$。令 $d=\deg_Y F\le a$，$N=\binom{d+2}{2}$。第 $s-2$ 层的两个不变导子保持 $K$，并把 $Y_i$ 送入 $K$。在 $K[Y]_{\le d}$ 中取这两个导子作用于 $F$ 的长度至多 $j$ 的迭代的 $K$-线性张成空间。相邻两级空间一旦相等，由乘积法则即得稳定。初始维数为一，故到 $j=N-1$ 已稳定。由 \eqref{eq:pcurv}，此空间对两个普通 $Y$ 偏导数也稳定。取对应某个非零最高项的总阶 $d$ 偏导，因 $p>d$ 得到 $K$ 中非零常数。
+
+取实际迭代项为一组基。在其系数矩阵中，去掉常数坐标的投影核为一维，所以非常数列的秩比行数少一。选出极大独立的非常数列并补入常数列。所得非零行列式 $\Delta(U)$ 是各迭代项以常数列余子式为系数的多项式组合。因列间的线性相关，这些余子式也消去所有未选的非常数列。列 $Y^\gamma$ 的系数次数至多为 $(a-|\gamma|)P$。全部列上界之和为
+\[
+ P\sum_{|\gamma|\le a}(a-|\gamma|)
+     =P\sum_{j=0}^{a-1}\binom{j+2}{2}=a_1P.
+\]
+故 $\deg\Delta\le a_1P$，余子式次数 $\le(a_1-a)P$。由结合律，给定权的迭代平移取系数得到总权相同的平移系数的线性组合。已用迭代的权至多为 $(N-1)P/p\le P$。
+
+利用完美性写 $\Delta=\sum_{0\le I_i<p}U^I H_I(U)^p$。取 $H_I\ne0$，其次数 $\le a_1P/p$。在长度 $s-1$ 上用 $\Theta$ 平移 $U$，模去每个 $\Theta_i^p$。各因子 $H_I^p$ 对 $\Theta$ 保持常数。多项式 $(U\wplus\Theta)^I$ 构成此截断环的 $k[U]$-基。事实上，差量 $(U\wplus\Theta)_i-U_i$ 给出关于增量的对角为一的三角自同构，两个方向都保持截断理想。其后的普通二项式移心是可逆的三角换基。两套基均联合齐次，权至多为 $2(P-1)$，由齐次性可知逆矩阵元素次数至多为 $2(P-1)$。具体地，设 $M_{I\beta}(U)$ 为逆换基矩阵的元素，则
+\[
+ H_I(U)^p=\sum_{0\le\beta_i<p}M_{I\beta}(U)\Dop{\beta}\Delta(U).
+\]
+非零的矩阵元的权为 $\wt(\beta)-\wt(I)$。这些导数也是长度 $s$ 上最高增量为零的平移系数。
+
+对 $H_I$ 应用归纳，再将恒等式取 $p$ 次幂。对左边的基多项式有
+\[
+ \bigl(B'(U_0^{P/p})\bigr)^p=(B')^{(p)}(U_0^P),
+\]
+其中 $(B')^{(p)}$ 是对系数逐个取 Frobenius 所得的同次数非零多项式。使用 $(\Dop{\beta}H_I)^p=\Dop{p\beta}(H_I^p)$。平移的乘积法则使导数权相加，对乘子取导数不增大其次数。本步导数权至多增加 $3P$，乘子次数至多增加 $(a_1-a+2)P$。较短长度时用 $P/p$ 作单位的界现在以 $P$ 作单位。逐层相加消去中间差分即得引理。
+\end{proof}
+
+\section{有限阻碍与小系数关系}\label{sec:transfer}
+
+\subsection{外部假设}
+这里给出 \cite[TeX 第 1345--1409、2795--2814 行]{Vojta} 中标签为 \texttt{thm:obs} 的定理和标签为 \texttt{lem:thresholds} 的引理在本文所需的确切特例。每个模拟素数只用一个辅助标签。对整数 $L\ge10^8$、$2\le s\le L$ 定义
+\begin{equation}\label{eq:Xi}
+\begin{gathered}
+ B=2^{L^{1000}},\quad K=2^{B^5},\quad Q=K^2,\quad n=K^8,\quad
+ X=nB,\qquad \Xi(L)=2^{X^3},\\
+ C_1=L^{20},\qquad C_*=C_1+4,\qquad \rho=\zeta=L^{-50}.
+\end{gathered}
+\end{equation}
+本节的 $X$ 为数值参数。对实数 $H>\Xi(L)$ 置
+\begin{equation}\label{eq:obsparameters}
+ \HH=(C_1+1)H,\qquad T=\lceil\HH\rceil,\qquad
+ b_{\rm sim}=\lfloor e^{-10X}T\rfloor.
+\end{equation}
+在 $\QQ$ 的各个位置使用最大元素范数，规定 $|q|_q=q^{-1}$。整数中心经 $\ZZ/p^s\ZZ\simeq W_s(\FF_p)$ 映入 $W_s(\FF_p)$。
+
+\begin{hypothesis}[$\Ob$]\label{hyp:o}
+在这些参数下，以下数据不能同时存在。
+\begin{enumerate}
+\item 有整数 $1\le f\le Q$、$1\le d\le r$、$\log r\le\HH$、$\log(r/d)\le n$，长度为 $f$ 且 $\log\|z_*\|_\infty\le 2\HH/K$ 的整数向量 $z_*$，以及行支撑不交、秩均为 $d$ 的两个 $r\times d$ 整矩阵 $S_1,S_2$，满足
+\[
+ \log\max_i\|S_i\|_\infty\le3T\HH,\qquad
+            \sum_v\min_i\log\|S_i\|_v\le-\zeta T\HH .
+\]
+\item 有 $\lceil e^{901X}\rceil$ 个互异的模拟素数 $\ell$，位于区间
+\begin{equation}\label{eq:sim}
+                    e^{-400X}\HH\le\log\ell\le e^{-399X}\HH,
+\end{equation}
+各有一个同样大小的整数向量 $z_\ell$ 和整矩阵 $D_\ell$，满足
+\[
+\begin{aligned}
+ \log\|z_\ell\|_\infty&\le e^{-390X}\HH,&
+        z_\ell&\equiv z_*\pmod{\ell^s},\\
+ \log\|D_\ell\|_\infty&\le e^{-150X}T\HH,&
+        D_\ell&\equiv S_1-S_2\pmod{\ell^{b_{\rm sim}}}.
+\end{aligned}
+\]
+这里允许 $\log0=-\infty$。
+\item 对任意大的证书素数 $p\equiv1\bmod4$，有一个 $d\times r$ 矩阵 $\mathcal G$，各项为 $W_s^f$ 上定义于 $\FF_p$ 的标量多项式，次数 $\le C_*TP$，且截至权 $\rho TP$ 满足
+\[
+ (\mathcal G S_1)_{z_*}\equiv I_d,\qquad
+ (\mathcal G D_\ell)_{z_\ell}\equiv0\quad\text{对全部 }\ell .
+\]
+只有这最后一项检验可随 $p$ 变化。
+\end{enumerate}
+\end{hypothesis}
+
+
+\paragraph{数值阈值} 为核验此特例，原文的参数 $k,H$ 在这里分别取 $K,\HH$。原文 TeX 第 1540--1548、1558--1564、1896--1898 行的常数满足
+\[
+\begin{gathered}
+ L_b=4s^2,\quad W_b=\binom{s+2}3\le2L^3,\quad U_s=3s^3 2^s,\\
+ \gamma=10^{-4}/(4C_*),\quad a=\rho\gamma/4,\quad
+ \beta=a/L_b,\quad \kappa=10^4/\beta,\quad \lambda_b=(128sW_b)^{-1},\\
+ C_{\rm dim}=(2L_b/a)^{W_b},\qquad
+ C_{\rm mask}\le (1+1/(8s))(\kappa+1)/\lambda_b .
+\end{gathered}
+\]
+末式使用 $1+1/(8s)$ 的幂首次达到 $(\kappa+1)/\lambda_b$ 的定义。$\gamma,a,\beta,\lambda_b$ 的倒数依次至多为 $L^{22},L^{73},L^{76},L^5$。故 $\kappa\le L^{77}$，$C_{\rm mask}<L^{84}$，$\log_2 C_{\rm dim}\le2L^3\log_2(8L^{75})<L^5$。另有 $(2U_s)^s\le2^{2L^2}$，$2160sL_bU_s\le2^{2L}$。于是 $M_{\rm thr}=2^{L^{100}}$ 超过这些量及 $10^6,24s,L_b,W_b,\zeta^{-1}$。还有
+\[
+ B>M_{\rm thr}^{1000},\quad K>2^{B^4},\quad Q^2\mid n,\quad n>K,\quad
+                 2^{X^2}<\HH\le T\le2\HH .
+\]
+辅助标签数在 $e^{900X}$ 与 $e^{999X}$ 之间，$Q$ 为二的幂。这核对了全部阈值不等式，其充分性仍属假设。下文反复使用
+\begin{equation}\label{eq:huge}
+ K>L^{1000},\qquad X>K,\qquad K^3 L^{100}<e^X,\qquad H>e^{10000X}.
+\end{equation}
+
+\subsection{数位与评价多项式}
+原始标签为一个有理整数元组。对目标值 $c$ 各用一组独立的带号数位，共用一个基数变量 $\theta$，编码为
+\begin{equation}\label{eq:digits}
+ c=\sum_{j=0}^{N_c-1} c_j\theta^j,\qquad
+ \theta_*=\lceil e^{H/K}\rceil,\qquad
+ 1\le N_c\le K\lp |c|/H+2 .
+\end{equation}
+这里 $\lp x=\log\max(1,x)$。取绝对值的通常最短展开并加上共同符号，零用一位。目标各位的模小于 $\theta_*$。若原始辅助标签与目标模 $\ell^s$ 同余，采用相同位数，基数和正编号数位取模 $\ell^s$ 的固定小代表，绝对值至多 $\ell^s$。调整第零位以精确实现给定整数，该位也有要求的同余。辅助标签无需满足数位范围限制。所得向量由数位和共同基数组成。
+
+以 $\bZ$ 表示编码后标签的 Witt 变量，逐项置 $U=\bZ_0^P$。以 $x(\bZ)$ 表示经 Witt 环运算解码的原始变量，$x(U)$ 表示普通解码。于是 $x(\bZ)_0^P=x(U)$。在整数标签 $z$ 的首分量用 $\Xi_0'$ 平移后，$U=\bar z+(\Xi_0')^P$，其中 $\bar z$ 表示约化。因此在各标签成立的普通整数等式写到 $U$ 上时，在严格小于 $P$ 的权范围内仍成立。下文未注明截断值的 $\equiv$ 表示在全部指定标签上截至权 $P/2$ 相等。
+
+\begin{proposition}[转移到小系数关系]\label{prop:transfer}
+假设 $\Ob$ 成立，参数按 \eqref{eq:Xi}--\eqref{eq:obsparameters} 选取，且 $H>\Xi(L)$。取 $\mathcal R=\ZZ$ 或 $\ZZ[\ii]$。原始目标含至多 $L$ 个绝对值 $\le e^{LH}$ 的整数。指定其中 $m\le4$ 个绝对值 $\le e^{2H}$ 的整数为 $x$，并以不同的字段 $g_\nu$ 组成
+\[
+ d=\prod_\nu g_\nu^{b_\nu},\quad b_\nu\in\ZZ_{\ge0},\quad
+ \sum b_\nu\le L,\quad 1\le|d_*|\le e^{LH},\quad D_d=H^{-1}\log|d_*|.
+\]
+设 $a_1,\ldots,a_l\in\mathcal R[x]$，$1\le l\le L$，每个多项式次数至多为 $L$，系数模之和至多为 $e^L$。假设对 \eqref{eq:sim} 内 $\lceil e^{901X}\rceil$ 个素数，均有模 $\ell^s$ 同余的原始辅助标签，各字段的 $\lp$ 大小 $\le e^{-395X}H$。选择 $p$ 前固定并编码这些标签。
+
+假设对任意大的 $p\equiv1\bmod4$，在 $k$ 上存在有限个标量多项式满足
+\begin{equation}\label{eq:transferinput}
+\begin{aligned}
+ f_\alpha&\equiv d(U)L_\alpha,\quad
+             \deg f_\alpha\le K(D_d-1/L)P,\\
+ \sum_{j=1}^l\lambda_j a_j(x(U))
+      &=\sum_\alpha R_\alpha(x(\bZ))f_\alpha,\qquad (\lambda_j)\ne0 .
+\end{aligned}
+\end{equation}
+第二行是多项式恒等式，高斯情形统一使用一个约化 $\ii\mapsto i_p\in\FF_p$。假设 $R_\alpha$ 在原始 $m$ 个 Witt 向量中的次数 $\le LP$，且 $\deg f_\alpha,\deg L_\alpha\le LKP$，$\en f_\alpha,\en L_\alpha\le LP$。则
+\begin{equation}\label{eq:small}
+ \exists\,0\ne(c_j)\in\mathcal R^l,\qquad
+      \sum c_ja_j(x_*)=0,\qquad \max_j|c_j|\le e^{2H/L}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+构造借鉴 \cite[TeX 第 3544--4273 行]{Vojta} 的格与多项式检验。这里需要能指定一张具有共同多重次数的评价表，并允许高斯系数。
+
+\paragraph{短行} 反设 \eqref{eq:small} 不成立。置 $M=10L^2$，$\tau=\theta^{KM}$，则 $MH\le\log\tau_*\le MH+KM e^{-H/K}\le MH+1$。令 $\mathbf a=(a_j(x_*))$，最大模 $\le e^{3LH}$。在实维数 $r_0=l$ 或 $2l$ 的欧氏空间中取格
+\[
+ \Lambda=\mathcal R\mathbf a+\tau_*\mathcal R^l,\qquad
+ \Lambda^\vee=\tau_*^{-1}
+ \left\{b\in\mathcal R^l:\sum_j a_j(x_*)\bar b_j\in\tau_*\mathcal R\right\}.
+\]
+对偶格公式使用厄米配对的实部，高斯情形同时与 $\mathbf a,\ii\mathbf a$ 配对。对 $\|b\|_2<e^{2H/L}$，和的模 $\le\sqrt l\,e^{3LH+2H/L}<\tau_*$。由整除性该和只能为零，故 $b=0$。对偶格第一极小值至少为 $e^{2H/L}/\tau_*$。两组逐次极小值逆序配对后每对之积至少为一，因为维数之和为 $r_0+1$ 的两组独立向量中必有一个非零整数配对。对两个格应用 Minkowski 第二定理，在单位球内放边长为 $2/\sqrt{r_0}$ 的立方体，得所有配对极小值之积至多为 $r_0^{r_0}$。由 \eqref{eq:huge}，$\Lambda$ 的最后一个极小值至多为 $\tau_*e^{-H/L}$。
+
+所得实线性无关的短向量在系数域上也张满。保留行列式非零的 $l$ 行，每行写为
+\begin{equation}\label{eq:rows}
+ v_j=u a_j(x_*)+\tau_* w_j,\quad
+ |v_j|\le\tau_*e^{-H/L},\quad |u|\le2\tau_*,\quad
+ |w_j|\le1+2|a_j(x_*)|.
+\end{equation}
+将 $u$ 的整数分量模 $\tau_*$ 取小代表即可得后两个界。排除整除行列式范数的素数后，两种高斯约化都保持秩。
+
+
+将这些行的 $u,v,w$ 的全部整数分量用同一基数编码。其绝对值均 $\le e^{(M+1)H}$。对每个辅助标签取 $u,w,\theta$ 的小代表，再在该标签处按 \eqref{eq:rows} 的等式定义 $v_j$，用辅助基数的 $\theta^{KM}$。整运算保持同余。照前修正第零位，原标签的数位均保留。扩充后长度满足
+\[
+       f\le 1+(L+8L^2)(K(M+1)+2)<K^2 .
+\]
+目标各项模长均 $\le\theta_*$。置 $A_\ell=e^{-395X}H$，$N_*=K(M+1)+2$。由多项式范数，辅助 $v_j$ 的 $\lp$ 至多为 $\log4+L+LA_\ell+(KM+1)s\log\ell$。每个字段高次数位项的模长之和 $\le N_*\ell^{sN_*}$。故由 \eqref{eq:huge} 得
+\[
+ \lp\|z_\ell\|_\infty\le 4LA_\ell+25L^3K\log\ell
+       \le L^6(A_\ell+K\log\ell)\le e^{-393X}H .
+\]
+仍以 $\bZ,U$ 表示扩充后的变量。以上扩充均在选择证书素数前完成。
+
+\paragraph{目标处非零的两个代表} 在数位变量中定义普通多项式 $m_0=\theta^{KM}d$，置 $D_0=M+D_d$，$\Delta=1/(2L)$。用 $\|\cdot\|_1$ 表示系数模之和，由 \eqref{eq:digits} 得
+\[
+\begin{gathered}
+ \deg m_0\le KD_0+2L,\qquad \log\|m_0\|_1\le L\log(3KL),\\
+        D_0H\le\log|m_0(z_*)|\le D_0H+1 .
+\end{gathered}
+\]
+事实上各数位展开的最高项系数为一，次数相加，正指数项有 $\sum b_\nu\log |g_{\nu,*}|=HD_d$。特别地，$m_0$ 约化后次数保持。断言在 \eqref{eq:transferinput} 的素数中除去有限多个后，存在标量多项式满足
+\begin{equation}\label{eq:represent}
+\begin{gathered}
+ F_a\equiv F_b,\quad F_a(z_*)=F_b(z_*)\ne0,\quad m_0(U)\mid F_b,\\
+ \deg F_a\le K(D_0-\Delta)P,\quad
+ \deg F_a,\deg F_b\le C_1KP,\quad
+ \en F_a,\en F_b\le C_1P .
+\end{gathered}
+\end{equation}
+
+排除降秩或整除 $m_0(z_*)$ 的素数。若某个 $f_\alpha(z_*)\ne0$，取 $F_a=\tau(U)f_\alpha$，$F_b=m_0(U)L_\alpha$。否则选一行使其约化后与 $(\lambda_j)$ 配对非零。普通解码后把实虚部约化再组合，置 $V=\sum\lambda_jv_j$，$W=\sum\lambda_jw_j$。由行等式与 \eqref{eq:transferinput} 得
+\[
+\begin{aligned}
+ d(U)V(U)-m_0(U)W(U)&\equiv\sum_\alpha T_\alpha f_\alpha,\\
+ T_\alpha&=d(U)u(U)R_\alpha(x(\bZ)).
+\end{aligned}
+\]
+按单项式拆成 $T_\alpha=A_\alpha+\theta_0^{KMP}C_\alpha$，其中 $\deg_{\theta_0} A_\alpha<KMP$。利用 $\theta_0^{KMP}=\tau(U)$，置
+\[
+ \begin{aligned}
+ F_a&=d(U)V(U)-\sum_\alpha A_\alpha f_\alpha,\\
+ F_b&=m_0(U)\left(W(U)+\sum_\alpha C_\alpha L_\alpha\right).
+ \end{aligned}
+\]
+上式同余给出射流相等。在目标处各减项均消失，且 $d(U)V(U)$ 非零。
+
+为得精细次数界，先将基数的所有分量视作系数，则各解码向量在数位中为 Witt 线性式。由 $d,u,R_\alpha$ 可知 $T_\alpha$ 在所有数位分量中的权次数至多为 $(2L+1)P$。其能量由代入规则至多为 $(s-1)LP\le L^2P$，这也控制了基数正分量的权。因此
+\[
+\begin{aligned}
+ \deg A_\alpha&\le (KM+L^3)P,\\
+ \deg(A_\alpha f_\alpha)&\le [K(D_0-1/L)+L^3]P,\\
+ \deg(d(U)V(U))&\le[K(D_0-1/L)+2L+3]P .
+\end{aligned}
+\]
+末行使用 $\lp |v_j|\le(M-1/L)H+1$。两个误差项均小于 $K/(2L)$。对粗界有 $\deg R_\alpha(x(\bZ))\le(2K+2)LP$，每个行字段的数位次数至多为 $N_*$，截去 $\theta_0$ 的幂不增加次数或能量。因此两个次数均 $\le40L^2KP$，能量均 $\le(L^2+L)P$。这就证明了 \eqref{eq:represent}。
+
+\paragraph{整矩阵} 置
+\[
+ \begin{gathered}
+ J=\lfloor\rho T\rfloor,\quad j_0=\lfloor J/2\rfloor,\quad
+ d_a=D_0-\Delta/2,\quad d_b=C_1,\\
+ h_a=1,\qquad h_b=m_0^{T-2J},\qquad
+ L_i=\lceil Kd_iT\rceil+J-\deg h_i\quad(i=a,b).
+ \end{gathered}
+\]
+用普通变量 $Z'$。行下标为 $(i,I)$，其中 $|I|\le L_i$。在第 $i$ 块取多项式 $h_i(Z')(Z')^I$，其余块为零。在编码标签 $z$ 处，令 $S_{z,i}$ 为它们按 $Z'=z+u$ 展开的普通 Taylor 系数矩阵，列为 $u^R$，$|R|\le J$。在目标只取 $|R|\le j_0$ 的列形成 $S_1,S_2$。由 $\deg m_0\le K(C_1-1)$ 得 $L_i\ge J$。平移后的单项式张成截断代数，$h_i$ 在目标处是其中的单位。故两矩阵满列秩且行支撑不交。按假设中的记号，
+\[
+\begin{gathered}
+ r=\sum_{i=a,b}\binom{L_i+f}f,\quad d_{\rm col}=\binom{j_0+f}f,\qquad
+ r/d_{\rm col}\le 2(10KC_1/\rho)^f,\\
+ \log r\le\log 2+f\log(3KC_1T)\le\HH,\qquad
+                     \log(r/d_{\rm col})\le n.
+\end{gathered}
+\]
+在二项式乘积中使用 $j_0\ge\rho T/3$、$f<K^2<T$ 与 \eqref{eq:huge}。向量界来自 $\log\theta_*\le H/K+\log2$。对任意标签，由行范数得
+\[
+ \lp\|S_{z,i}\|_\infty
+ \le(Kd_iT+J+1)\log(1+\|z\|_\infty)+LT\log(3KL).
+\]
+在 $z_*$ 处右边至多为 $(d_i+\Delta/10)TH$，因为除以 $TH$ 后超出 $d_i$ 的量至多为
+\[
+ \frac{\rho+1/T}{K}+
+ \frac{(KC_1+\rho+1/T)\log4+L\log(3KL)}{H}<\Delta/10 .
+\]
+这满足 $3T\HH$ 的要求。第二块每个保留元素均被 $m_0(z_*)^{T-3J}$ 整除。无穷位用第一块，有限位用第二块，最小值之和至多为
+\[
+ (-2\Delta/5+3\rho D_0)TH<-\zeta T\HH,
+ \qquad 3\rho D_0+\zeta(C_1+1)\le2L^{-30}.
+\]
+
+
+对模拟素数 $\ell$，令 $M_\ell$ 的行列分别按 $|R|\le J$、$|\alpha|\le j_0$ 编号。除非逐坐标有 $R\ge\alpha$，其元素均取零，否则取 $\binom R\alpha(z_*-z_\ell)^{R-\alpha}$ 模 $\ell^{b_{\rm sim}}$ 的最小非负代表。置
+\[
+              D_\ell=(S_{z_\ell,a}-S_{z_\ell,b})M_\ell .
+\]
+省略项的赋值至少为 $s(J+1-j_0)>b_{\rm sim}$，故这实现了模 $\ell^{b_{\rm sim}}$ 的 Taylor 移心。各元素的 $\lp$ 至多为
+\[
+ \begin{aligned}
+ &(KC_1T+J+1)(e^{-393X}H+\log2)+LT\log(3KL)\\
+ &\hspace{35mm}{}+b_{\rm sim}\log\ell+\log r\ \le e^{-150X}T\HH .
+ \end{aligned}
+\]
+事实上除以 $T\HH$ 后，主项 $\le2K e^{-393X}$，模数项 $\le e^{-409X}$，行数项 $\le 1/T$，由 \eqref{eq:huge} 其余项合计 $\le e^{-9000X}$。这些整矩阵全部独立于 $p$。
+
+\paragraph{共同检验} 对 \eqref{eq:represent} 中的素数取
+\[
+ \Phi_b=F_b^T,\qquad
+ \Phi_a=\sum_{j=0}^{\lfloor2\rho T\rfloor}\binom Tj
+                      F_a^{T-j}(F_b-F_a)^j.
+\]
+在各标签处二者截至权 $\rho TP$ 相等，因为每个省略项指标 $>jP/2>\rho TP$。二者在目标均非零。能量至多为 $C_1TP$，由 $2\rho C_1<\Delta/2$ 知次数分别至多为 $Kd_iTP$。在 $b$ 块先提出 $m_0(U)^T$。对两块中余下的每个首分量指数按 $P$ 带余除法，再将提出的因子放回普通多项式部分。得到若干项 $M(\bZ)Q_0(U)$ 之和，满足
+\[
+ \deg M\le C_1TP+f(P-1),\qquad \deg Q_0\le Kd_iT,\qquad
+                   m_0^T\mid Q_0\ \ (i=b).
+\]
+这是因为正分量由能量控制，所有首分量余数均 $<P$，且提出的因子在约化后次数不变。在每一项中把 $Q_0(U)$ 替换为
+\[
+  \sum_{|R|\le2J}Q_R(Z')(U-Z')^R,\qquad
+  Q_0(Z'+v)=\sum_R Q_R(Z')v^R ,
+\]
+其中右侧 $Q_R$ 指原普通多项式的 Taylor 系数。记所得两和为 $\Psi_i$。在各标签处同时截断 $\bZ=z\wplus\Theta$ 至权 $\rho TP$、$Z'=\bar z+u$ 至次数 $J$。因 $U-Z'=\Theta_0^P-u$，两种因子各至多保留 $J$ 个。故截至 $2J$ 在此精确，两式 $\Psi_i$ 的乘积射流相同。Taylor 阶数相应地降低系数次数，故普通次数至多为 $Kd_iT$。因 $f<T$ 且 $2J\le2\rho T$，Witt 次数至多为 $(C_1+2)TP$。此外 $h_i(Z')\mid\Psi_i$，因为 $b$ 块的 $T$ 份 $m_0$ 中至多有 $2J$ 份贡献非常数项。
+
+在目标的乘积截断环内，把 $u^\alpha$（$|\alpha|\le j_0$）除以共同射流，它是单位。取截断代表，作两种反平移，得到普通次数 $\le J$、Witt 次数 $\le\rho TP$ 的 $V_\alpha$。定义
+\[
+       \mathcal G_{\alpha,(i,I)}
+             =[(Z')^I]\left(\frac{V_\alpha\Psi_i}{h_i(Z')}\right).
+\]
+商的普通次数至多为 $L_i$，所以与 Taylor 矩阵配对就恢复 $V_\alpha\Psi_i$ 在乘积射流上的系数。在目标处，第一块保留列给出单位矩阵。在每个辅助标签，两块之差在右乘 $M_\ell$ 之前已在全部列上消失。Witt 次数 $\le(C_1+2+\rho)TP<C_*TP$。所需矩阵等式在 $\mathcal G$ 的待定系数中是 $\FF_p$ 上的线性方程。在 $k$ 上可解就能在 $\FF_p$ 上求解。于是产生了假设~\ref{hyp:o} 禁止共存的全部数据，故 \eqref{eq:small} 成立。
+\end{proof}
+
+\subsection{两次应用共用的规则}\label{sec:patch}
+两次应用都采用两两互素的正整数 $g_\nu$、指数 $b_\nu$ 和额外整数字段 $q_\nu$，满足
+\begin{equation}\label{eq:bez}
+         \sum_{\nu=1}^J q_\nu\prod_{\mu\ne\nu}g_\mu^{b_\mu}=1 .
+\end{equation}
+这里 $J$ 是组数。先模 $g_\nu^{b_\nu}$ 取其补积的逆，再将一个系数调整该模数的整数倍，可取 $|q_\nu|\le(J+2)d$。模数为一的项起初取零，若 $d=1$ 则直接取一个系数为一。将 $g_\nu$ 换成模 $\ell^s$ 同余且两两互素的 $\wh g_\nu$ 后，为提升 \eqref{eq:bez}，先取原系数的小代表 $q_\nu^0$。误差 $r=1-\sum q_\nu^0\prod_{\mu\ne\nu}\wh g_\mu^{b_\mu}$ 被 $\ell^s$ 整除。加上 $r$ 乘新的一组精确解。因此
+\[
+ |\wh q_\nu|\le \ell^s+(1+J\ell^s\wh d)(J+2)\wh d,\qquad
+                    \wh d=\prod\wh g_\nu^{b_\nu}.
+\]
+选择 \eqref{eq:sim} 的素数时可避开任一整数 $0<|A'|\le e^{LH}$ 的素因子。由互不重叠的倍增区间和 Bertrand 定理，至少有 $(e^{-399X}-e^{-400X})\HH/\log 2-2$ 个素数，排除者至多为 $e^{400X}\log|A'|/\HH$。由 \eqref{eq:huge}，余者多于 $\lceil e^{901X}\rceil$ 个。
+
+现详述多项式拼接规则。每组将受约束坐标换成指定的乘积加独立 Witt 误差，保留自由补坐标。对平移系数 $f_\alpha$ 保留误差权 $\le P$ 的项。先在\emph{多项式环}中将各系数除以已保证的首分量因子，再代入真正的误差，即原始标签等式两边的差。由第~\ref{sec:filtration} 节，误差的第 $j$ 分量指标至少为 $p^j$，故舍去项指标 $>P$。若提出的因子等于 $g_\nu(U)^{b_\nu}$，也允许通过截至权 $P/2$ 成立的标签等式得到此相等，记所得商为 $L_{\alpha,\nu}$，便有
+\begin{equation}\label{eq:glue}
+ \begin{aligned}
+ f_\alpha&\equiv g_\nu(U)^{b_\nu}L_{\alpha,\nu},\\
+ d(U)\sum_\nu q_\nu(U)L_{\alpha,\nu}
+   &\equiv f_\alpha\sum_\nu q_\nu(U)\prod_{\mu\ne\nu}g_\mu(U)^{b_\mu}
+          \equiv f_\alpha .
+ \end{aligned}
+\end{equation}
+这里在严格低于 $P$ 的权范围内使用 \eqref{eq:bez}。没有在特化值上作除法。
+
+
+\section{过高点的小系数方程}\label{sec:square}
+
+回到 \eqref{eq:scale}。利用引理~\ref{lem:elim} 的递推，定义绝对整数
+\begin{equation}\label{eq:E}
+ M_1=A_{29}(10A)+58,\qquad E=31M_1+10A,\qquad
+                         L_0=(100E)^{10}.
+\end{equation}
+
+\begin{proposition}\label{prop:square}
+假设 $\Ob$。对任意整数 $L\ge L_0$，高度 $H>\Xi(L)$ 的四有理距离点满足一个非零本原方程
+\[
+    J(x,y)=0,\qquad J\in\ZZ[X,Y],\qquad
+                   \deg J\le2E,\qquad h(J)\le3H/L .
+\]
+次数界独立于 $L$。方程可以随点改变。
+\end{proposition}
+
+\begin{proof}
+\textbf{五个高斯整数} 以 $N$ 表示高斯范数，置 $X_\infty=D$、$X_\eta=C-\eta D$。由此
+\[
+                       NX_\eta=2ND\,r_\eta^2\ne0 .
+\]
+取 $e$ 为四个 $r_\eta$ 的正分母的最小公倍数。将各分数约至既约可得 $e^2\mid 2ND$。写 $2ND=g e^2$、$n_\eta=e r_\eta$，则 $NX_\eta=g n_\eta^2$。我们证明 $g=1$。令 $C\bar D=A_1+\ii A_2$，四个范数为 $NC+ND\pm 2A_j$，其中 $j=1,2$。故 $g$ 整除 $2NC,2ND,4A_1,4A_2$。选取满足 $aC+bD=1$ 的 $a,b\in\ZZ[\ii]$。展开
+\[
+  1=N(aC+bD)=Na\,NC+Nb\,ND+2\Re(a\bar b\,C\bar D)
+\]
+可得 $g\mid 2$。若 $g=2$，则每个 $2A_j$ 都是偶数且是两个整数平方之差，故被四整除。于是 $NC\,ND=A_1^2+A_2^2$ 为偶数，而 $NC+ND$ 也为偶数，故这两个范数均为偶数，与所示等式矛盾。由此 $g=1$。此时 $e$ 和 $ND$ 均为偶数，$NC$ 为奇数，四个有限标记范数均为奇数。取 $W=e/2$、$b_\eta=|n_\eta|$，有
+\[
+ ND=2W^2,\qquad NX_\eta=b_\eta^2,\qquad
+                 B_\infty=W,\quad B_\eta=b_\eta,
+\]
+其中 $W,b_\eta$ 为正整数。由本原性及标记之差，任一奇高斯素元至多整除五个整数 $X_j$ 中的一个，故每个奇有理素数至多整除五个范数中的两个。
+
+以下初等计数说明为何要联合使用两条标记线。若两个射影坐标 $[C:D],[\bar C:\bar D]$ 中任一个在奇高斯素理想 $\mathfrak p$ 处约化为相应五个标记之一，则将该素理想计一次。于是
+\[
+ \begin{aligned}
+ \frac12\sum_{\mathfrak p\nmid2\ \text{与标记相遇}}\log N\mathfrak p
+ &=\log\operatorname{rad}\!\left(2^{-k_2}W\prod_\eta b_\eta\right)\\
+ &\le 5H+(1/2-k_2)\log2,\qquad k_2=v_2(W).
+ \end{aligned}
+\]
+此处 $\operatorname{rad}$ 表示互异素因子的乘积。联合支撑中，出现的每个分裂素数上方的两个素理想都会计入，惰性素数 $q$ 上方的唯一素理想范数为 $q^2$，故等式成立。上界来自 $W\prod b_\eta=|D|\,|C^4-D^4|/\sqrt2$。为用于多项式论证，下面进一步保留素数幂。
+
+对每个整除 $\prod B_i$ 的素数 $q$，置 $I(q)=\{i:q\mid B_i\}$。其大小为一或二，在二处亦然。对十五种可能的集合 $I$，令 $g_I$ 为 $\prod B_i$ 中满足 $I(q)=I$ 的全部素数幂之积，允许 $g_I=1$。这些整数两两互素。对 $i\in I$ 存在正整数 $h_{iI}$ 和非零高斯整数 $\alpha_{iI},y_{iI}$，满足
+\begin{equation}\label{eq:raw}
+ X_i=h_{iI}\alpha_{iI}^2y_{iI},\qquad
+ g_I=\prod_{i\in I}h_{iI}N\alpha_{iI},\qquad
+              \prod_I g_I=W\prod_\eta b_\eta .
+\end{equation}
+为见此点，先将 $D$ 除以 $\pi$，所得各整数均有平方范数。去掉实部与虚部的正最大公因数。范数为平方的本原高斯整数中，惰性素数不能出现，分裂素数上方至多出现一个素元，而分歧素元的指数至多为一且为偶数。因此它是单位乘平方。把有理公因数与高斯平方根按相应的 $I(q)$ 分配，其余部分全放入 $y_{iI}$，必要时放回 $\pi$。各因子模长至多为 $2e^H$。辅助标签只需满足 \eqref{eq:raw} 的前两式。
+
+取模长最小的 $X_i$，置 $v=H^{-1}\log|X_i|$。以它和 $D$ 为坐标，若所选标记为无穷远则以 $C$ 作补坐标。于是 $0\le v\le1$，补坐标模长 $\le e^H$，其余各标记值模长 $\ge e^H/4$，这是由任意两标记组成的矩阵行列式模长至少为一及其逆式得到的。定义
+\[
+ b_*=(2-10^{-4})A,\qquad d_{\rm int}=\prod_I g_I^{b_*},
+ \qquad D_d=H^{-1}\log d_{\rm int}.
+\]
+由 $\prod B_i=\prod|X_i|/\sqrt2$ 得
+\begin{equation}\label{eq:squared}
+ b_*\left(4+v-\frac{4\log4+\frac12\log2}{H}\right)
+       \le D_d\le b_*\left(5+\frac{4\log2}{H}\right),\qquad
+ 7A<D_d<11A .
+\end{equation}
+所选两坐标的四个实整数分量为命题~\ref{prop:transfer} 的指定变量。其余字段为 $25$ 处 $h,\alpha,y$（每处五个整数）、$15$ 个 $g_I$ 及 \eqref{eq:bez} 的 $15$ 个系数。共 $159$ 个字段。由第~\ref{sec:patch} 节及 \eqref{eq:squared}，其 $\lp$ 大小至多为 $12AH$，且 $\sum b_I=15b_*<30A$。
+
+\paragraph{原始辅助标签} 选模拟素数避开 $2d_{\rm int}$。对每个素数，逐块提升 $h,\alpha$，模 $\ell^s$ 保持原余数，模此前新块之积 $M'$ 取一，高斯虚部在后一个模数下取零。$h$ 取正代表。由此各 $\wh g_I$ 两两互素且与 $\ell$ 互素。每块至多两个 $hN\alpha$ 因子，新累积乘积至多为 $(2M'\ell^s)^7$。十五步后乘积的对数 $<10^{17}\log\ell$。把四个输入提升为最终乘积平方的倍数且保持指定余数。记最终乘积为 $M$。因 $\wh h N\wh\alpha\mid M$，恒等式
+\[
+   \frac{M^2}{\wh h\wh\alpha^2}
+       =\left(\frac M{\wh h N\wh\alpha}\right)^2
+                            \wh h\,\overline{\wh\alpha}^{\,2}
+\]
+说明定义各 $\wh y$ 的商均整。又因除数模 $\ell$ 可逆，余数亦正确。再用上文 \eqref{eq:bez} 的校正法。提升输入的模长至多为最终乘积平方乘 $2\ell^s$，且 $\log\wh d\le b_*10^{17}\log\ell$。取 $10^{60}K\log\ell$ 足以控制全部原始字段的 $\lp$ 大小，由 \eqref{eq:sim} 和 \eqref{eq:huge} 它小于 $e^{-395X}H$。无需辅助标签也具有四距性质。
+
+\paragraph{平移后的整除} 对每个充分大的 $p\equiv1\bmod4$，在 $W_s(\FF_p)$ 选一个 $\ii$ 的提升，共轭系数使用其相反数。由实虚分量到 $(C,D,C',D')$ 的换元为可逆 Witt 线性变换，撇号表示形式共轭。取引理~\ref{lem:poly} 中的 $F$。在双标记块中，两侧各自的两个一次式均可作独立坐标，因为在奇素数处行列式为单位。单标记块则配自由补坐标。将 \eqref{eq:raw} 的第一组等式及其形式共轭一起代入。对 $h$ 使用 \eqref{eq:three} 中的共同代入，对 $\alpha,\bar\alpha$ 分别使用单侧平方代入。因 $2\ii$ 可逆，全部这些首分量因子为独立变量。故分别保证的幂次可在多项式环内相乘，得到整除因子
+\[
+        \prod_{i\in I}(h_{iI,0}\alpha_{iI,0}\bar\alpha_{iI,0})^{2t}.
+\]
+
+先取权 $a\le t/(2\cdot10^6)$ 的平移系数，再取加到标记乘积上的独立误差中权 $b\le P$ 的系数。上述每个首分量的指数仍至少为 $2t-(s+1)(a+b)\ge b_*P$。事实上，对每个因子 $G$ 单独将两批增量均在环中乘以 $[G_0]^{s+1}$。展开 $(G-(G-[G_0]))^{s+1}$ 并利用幂零性可知，该因子为 $G^2$ 的多项式倍数。对当前这一种代入，增量均可吸收到自由余因子中。比较系数，恰好扣去上述缩放幂次。先把所得各整除在特化前相乘。利用 \eqref{eq:raw} 第二式，由 \eqref{eq:glue} 对各解码平移系数 $f_\alpha$ 得 $f_\alpha\equiv d_{\rm int}(U)L_\alpha$。
+
+
+\paragraph{次数节省} 变到最小标记坐标的固定 Witt 线性换元把平移增量变成第 $j$ 分量按权 $p^j$ 齐次的增量。故原坐标中权为 $a$ 的平移系数是新坐标中同权平移系数的常系数线性组合。由引理~\ref{lem:poly}，两个最小标记向量中的初始总权至少为 $2t$。其中分给增量的权至多为 $a$，余下的权至少为 $2t-a$。这在二者内部的线性换元下仍成立。其实虚部分量的数位次数至多为 $Kv+2$，补坐标至多为 $K+2$。故
+\begin{equation}\label{eq:save}
+ \begin{aligned}
+ \frac{\deg f_\alpha}{KP}
+ &\le (1+2/K)(10A-A/640)
+         -(1-v)(2A-A/(2\cdot10^6))\\
+ &\le D_d-A/1000\le D_d-1/L .
+ \end{aligned}
+\end{equation}
+第二个不等式使用 \eqref{eq:squared} 及 $1/640-5/10^4-1/(2\cdot10^6)>1/1000$，取整误差由 \eqref{eq:huge} 吸收。对粗界，初始次数 $\le10AP$，能量 $\le280AP$。含误差的块代入使次数至多为 $40AP$。截断及除去首分量因子均不增次数。输入和 $h,\alpha,y$ 的数位次数至多为 $2K$，解码误差至多为 $10K$，$q_I(U)$ 至多为 $13AKP$。因此由环代入法则，$f_\alpha,L_\alpha$ 的次数均小于 $10^8AKP$，能量均小于 $10^8AP$。
+
+\paragraph{统一双次数} 在两个自由 Witt 向量中令 $f(U,V)=F(U,1,V,1)$。由缩放律得
+\[
+ F(C,D,C',D')=(D_0D'_0)^d f(C/D,C'/D'),\qquad
+ d=(5-1/1280)AP
+\]
+此式在分母为单位的开集成立，故 $f\ne0$。以 $a=10A$ 应用引理~\ref{lem:elim}。在恒等式中代入两个商，两边乘 $(D_0D'_0)^{EP}$。左边成为
+\[
+ \sum_{j,k=0}^E \lambda_{jk}
+       (C_0^jD_0^{E-j}(C'_0)^k(D'_0)^{E-k})^P,\qquad
+                      (\lambda_{jk})\ne0 .
+\]
+右边所得为 $F$ 的平移系数与多项式乘子的乘积之和，平移权至多 $3(s-1)P\le t/(2\cdot10^6)$，乘子次数至多 $10EP$。下面说明分母。由同样的幂零展开，有 $[D_0]^s=D\,B_D$，其中 $B_D$ 是缩放次数 $s-1$ 的 Witt 多项式。因此 $C/D$ 的第 $j$ 分量可取分母 $D_0^{sp^j}$，分子次数至多为 $sp^j$。次数 $\le M_1P$ 的乘子对每个首分量分母至多需要 $sM_1P$ 次幂。对导数使用
+\[
+ \begin{aligned}
+ &f(C/D\wplus\Theta,C'/D'\wplus\Theta')\\
+ &\qquad=(D_0D'_0)^{-d}
+       F(C\wplus D\Theta,D,C'\wplus D'\Theta',D').
+ \end{aligned}
+\]
+在 $(D\Theta,D'\Theta')^\beta$ 中，$(\Theta,\Theta')^\alpha$ 的系数只可能在 $\wt(\alpha)=\wt(\beta)$ 时非零，此时它是 $D,D'$ 各分量的权次数为 $\wt(\beta)$ 的多项式。因此两侧的首分量分母所需的指数各至多为 $sM_1P+d$。因 $E\ge sM_1+d/P$，两个幂次可清去全部分母，总乘子次数 $\le2EP+3(s-1)P$。稠密开集上的等式在清分母后即为多项式恒等式。
+
+取 $\mathcal R=\ZZ[\ii]$，采用 $(E+1)^2$ 个评价多项式
+\[
+               C^jD^{E-j}\bar C^k\bar D^{E-k},\qquad 0\le j,k\le E .
+\]
+四个线性式是四个实整数字段在 $\QQ(\ii)$ 上的可逆变换，故这些多项式线性独立。各系数模之和 $\le4^{2E}$。因 $i_p^P=i_p$，解码后左边就是 \eqref{eq:transferinput} 中的评价表。$L\ge L_0$ 时全部界均满足。命题~\ref{prop:transfer} 给出非零高斯关系。除以 $D^E\bar D^E$ 后代入 \eqref{eq:gauss}。由于仿射变换可逆，所得多项式非零。取非零的实部或虚部并本原化，其高度至多为
+\[
+             2H/L+2\log(E+1)+2E\log4\le3H/L .
+\]
+\end{proof}
+
+\section{直线上的变动有理标记}\label{sec:split}
+
+对有限集 $M\subset\PP^1(\QQ)$ 及 $z\notin M$，定义 $R_M(z)$ 为所有使 $z$ 与至少一个标记模 $q$ 相遇的有理素数 $q$ 的 $\log q$ 之和。使用本原射影坐标，每个素数只计一次。以下量化 \cite[TeX 第 2994--3068、3188--3381 行]{Vojta} 的标记直线论证，允许标记依赖于方程。
+
+\begin{proposition}\label{prop:split}
+对整数 $D\ge3$、$R\ge2$，定义本节参数
+\begin{equation}\label{eq:splitconst}
+\begin{gathered}
+ Z=10^4(D+R+1),\quad e_0=Z^4,\quad\varepsilon=Z^{-4},
+ \quad\tau=Z^{-12},\\
+ s=2^{Z^{100}},\quad A=s^{10},\quad E=A_s(3A)+2s,\quad
+ L=(100E)^{10},\quad C(D,R)=D\,\Xi(L).
+\end{gathered}
+\end{equation}
+在假设 $\Ob$ 下，对 $d=\#M\le D$ 和 $z\in\PP^1(\QQ)\setminus M$ 有
+\begin{equation}\label{eq:split}
+ R_M(z)\ge (d-2-1/R)h(z)
+             -C(D,R)\left(1+\sum_{u\in M}h(u)\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+置 $H=h(z)$，$H_0=1+\sum h(u)$。若 $d\le2$，结论由 $R_M(z)\ge0$ 得到。若 $H\le\Xi(L)H_0$，误差项 $D\Xi(L)H_0$ 足以控制高度项，也涵盖 $z=\infty$。故只需排除以下条件同时成立
+\begin{equation}\label{eq:contr}
+       d\ge3,\qquad H>\Xi(L)H_0,\qquad R_M(z)<(d-2-1/R)H .
+\end{equation}
+对各标记取在那里消失的本原线性式，对 $z$ 取本原坐标对。在 $z$ 处绝对值最小的线性式上用 Bézout 等式配成行列式为一的两行，第二行各元素绝对值 $\le2e^{H_0}$。以 $(x_1,x_2)$ 表示新坐标，令 $v=\log|x_1|/H$。新坐标仍本原，且 $x_2\ne0$，否则 $|x_1|=1$，逆变换给出 $H\le3H_0$。有
+\[
+           0\le v\le1+2H_0/H,\qquad \log|x_2|\le H+3H_0 .
+\]
+用任意另一个标记行与最小行组成矩阵并取伴随矩阵可知，其余标记值的模均至少为 $e^{H-2H_0}$。变换后的线性式仍本原，各系数模长 $\le e^{5H_0}$。
+
+
+\paragraph{重复接触} 对每个计入的素数 $q$，只留一个赋值最大的标记值，记其赋值为 $v_q$，置 $S_1=\sum_q v_q\log q$。由本原性，每个舍去的赋值均不超过这两个标记行列式的赋值。一对标记在全部素数上的损失至多为其行列式绝对值的对数，因行列式不变，这至多为 $3H_0$。与各线性式取值之积比较得
+\[
+ \begin{aligned}
+ (d-1+v)H-5D^2H_0&\le S_1\le2DH,\\
+ S_1-R_M(z)&>(1+v+1/R)H-5D^2H_0 .
+ \end{aligned}
+\]
+令 $a(q)=\max(1,\lfloor v_q/e_0\rfloor)$，$e(q)=\lfloor v_q/a(q)\rfloor$。按所留标记及 $1\le e(q)\le2e_0$ 分组，共至多 $J_0=2De_0$ 组。令 $g_\nu$ 为组内 $q^{a(q)}$ 的积，$M_\nu$ 为对应的变换后线性式，$e_\nu$ 为相应指数。则
+\[
+ \begin{gathered}
+ M_\nu(x)=g_\nu^{e_\nu}y_\nu,\qquad \sum\log g_\nu\le S_1,\\
+ \sum(e_\nu-1)\log g_\nu\ge S_1-R_M(z)-2S_1/e_0.
+ \end{gathered}
+\]
+事实上 $a(q)=1$ 时没有取整损失，否则损失至多为 $2a(q)\log q\le2v_q\log q/e_0$。置
+\[
+ b_\nu=\max(0,\lfloor(e_\nu-1-\varepsilon)A\rfloor),\quad
+ d_{\rm int}=\prod g_\nu^{b_\nu},\qquad D_d=H^{-1}\log d_{\rm int}.
+\]
+因 $(2/e_0+\varepsilon+1/A)2D+5D^2H_0/H<1/(2R)$，得
+\begin{equation}\label{eq:markgain}
+                 A(1+v+1/(2R))\le D_d\le 2DA .
+\end{equation}
+字段为 $x_1,x_2,g_\nu,y_\nu,q_\nu$，最后一项取自 \eqref{eq:bez}。由于 $\lp|y_\nu|\le H+2H_0$，$\sum b_\nu\le2J_0e_0 A$，$|q_\nu|\le(J_0+2)d_{\rm int}$，字段个数、各 $\lp$ 大小除以 $H$ 以及 $\sum b_\nu$ 均小于 $L$。
+
+在 \eqref{eq:sim} 中避开 $\prod g_\nu$ 的素数处，依次将 $g_\nu$ 提升为模 $\ell^s$ 保持原余数、模此前新乘积余一的正整数。乘积从 $M'$ 增至至多 $2(M')^2\ell^s$，故其最终值 $M_g$ 满足 $\log M_g\le2^{J_0+1}s\log\ell\le s^2\log\ell$。把 $x_1,x_2$ 提升为指定余数类中模长 $\le M_g^{2e_0}\ell^s$ 的 $M_g^{2e_0}$ 倍数。由整除求各 $y_\nu$，再校正 \eqref{eq:bez}。因新 $g_\nu$ 均为 $\ell$ 处单位，同余均成立。新坐标和商的 $\lp$ 大小至多为 $5e_0s^2\log\ell+10H_0$，由 $\log\wh d\le2e_0A\log M_g$，校正后系数的 $\lp$ 至多为 $10(J_0+1)e_0As^2\log\ell$。根据 \eqref{eq:huge} 和 \eqref{eq:contr}，这些量均小于 $e^{-395X}H$。
+
+\paragraph{辅助多项式} 对充分大的证书素数，置 $T_1=AP$，$u_*=\sum_{j=1}^{s-1}1/j$，$\Lambda=(2(s-1)+1)/u_*$。在两个 Witt 向量上取权 $\le(2+\tau)T_1$ 且能量 $\le\Lambda T_1$ 的全部单项式。仅受能量限制的正分量单项式数记为 $N_+$。若两个向量各自的正分量权除以 $T_1$ 后与一之差均不超过 $\tau/8$，则称该正分量单项式为典型。非典型者比例至多为
+\[
+ \gamma=(1+\eta/\Lambda)^{2(s-1)}
+             \frac{1024}{\tau^2u_*^2}< Z^{-150},\qquad
+                   \eta=2(s-1)^2/A .
+\]
+事实上在 $2(s-1)$ 维、半径 $\Lambda$ 的能量单纯形上，以各能量贡献除以 $T_1$ 为坐标，每个统计量为一侧坐标按 $1/j$ 加权的和。其均值为一，方差为
+\[
+ \frac{(2s-1)\sum_{j=1}^{s-1}j^{-2}-u_*^2}{2s\,u_*^2}<2/u_*^2.
+\]
+格距 $jp^j/T_1$ 的盒子覆盖该单纯形并位于半径 $\Lambda+\eta$ 内。从下角进入盒内再缩回使任一统计量改变至多 $2\eta<\tau/16$。用阈值 $\tau/16$ 的 Chebyshev 不等式及并集界即得所示比例，因为额外体积因子的对数 $\le\eta u_*$，且 $u_*\ge\log s$。至少一半单项式典型，它们允许两个首分量指数各自独立取至 $\lfloor\tau T_1/4\rfloor$，故空间维数至少为 $\tau^2 T_1^2N_+/32$。
+
+在原式、各组幺模坐标 $(U=M_\nu,V)$ 下的表达式以及各自再代入 $U=G^{e_\nu}$ 后的表达式中，均要求非典型项的系数为零。每个表达式仍只含两个向量，能量上界保持，次数 $\le9e_0T_1$。条件数至多为
+\[
+ (1+2J_0)\gamma N_+(10e_0T_1)^2<\tau^2 T_1^2 N_+/32.
+\]
+取非零解 $F$，保留其一个非零齐次部分。此举可行，因为线性换元保持总权，幂代入后赋予 $G_j$ 权 $p^j/e_\nu$ 即可分辨不同输入次数的贡献。
+
+在原坐标中，利用另一向量的典型下界，每个向量的次数至多为 $(1+2\tau)T_1$。在标记坐标中 $U$ 的最低权至少为 $(1-\tau)T_1$。幂代入后 $G$ 的正分量权至多为 $(1+\tau/8)T_1$，因此其首分量指数至少为
+\[
+  (e_\nu(1-\tau)-1-\tau/8)T_1\ge(e_\nu-1-\varepsilon/2)T_1.
+\]
+代入 $U=G^{e_\nu}Y$ 时仍有该整除。因为 $p>2e_0$ 时由幂零提升，每个常单位 $Y$ 均有 $e_\nu$ 次根。将该根吸收后利用单位开集的稠密性即可。将首次平移增量和独立误差均乘以 $[G_0]^{2e_0+s}$，它是 $G^{e_\nu}$ 的多项式倍数。与 \eqref{eq:three} 的处理相同，当平移权 $\le3(s-1)P$、误差权 $\le P$ 时，损失至多为 $(2e_0+s)(3s+1)P<\varepsilon T_1/2$。因此各系数均被 $G_0^{b_\nu P}$ 整除，$b_\nu=0$ 时显然成立。
+
+\paragraph{转移} 将平移系数解码为 $f_\alpha$。取 Witt 环中的误差 $M_\nu(x)-g_\nu^{e_\nu}y_\nu$，由 \eqref{eq:glue} 得 $f_\alpha\equiv d_{\rm int}(U)L_\alpha$。利用 \eqref{eq:markgain} 及两个坐标各自的数位长度，得到
+\[
+ \frac{\deg f_\alpha}{KP}\le
+ A(1+2\tau)(1+v+3H_0/H+4/K)\le D_d-1/L .
+\]
+事实上剩余差至少为 $A(1/(2R)-7/L-6\tau)>1/L$。解码前含误差的次数 $\le9e_0AP$，能量 $\le3sAP$。输入、$g_\nu,y_\nu$ 的数位次数至多为 $3DK$，误差至多为 $10e_0 DK$，$q_\nu$ 至多为 $4DAK$。故 $\deg L_\alpha\le(90Ae_0^2D+4DA)KP<LKP$，且两能量均小于 $LP$。
+
+对 $F$ 以 $a=3A$ 应用引理~\ref{lem:elim}。保留 $B$ 的一个非零普通 $j$ 次齐次部分，将 \eqref{eq:ideal} 右端投影到权 $jP$。因各平移系数齐次，只需投影乘子。再乘第二个向量首分量的 $(E-j)P$ 次幂。所得乘子次数 $\le2EP$。解码后即得到评价表 $x_1^i x_2^{E-i}$（$0\le i\le E$）的 \eqref{eq:transferinput}。命题~\ref{prop:transfer} 给出在该本原坐标对上消失、系数模 $\le e^{2H/L}$ 的非零二元齐次式。两坐标均非零，去掉共同单项式因子后对 $x_1/x_2$ 应用有理根定理，得 $\log\max(|x_1|,|x_2|)\le2H/L$。逆坐标变换给出 $H\le2H/L+3H_0$，与 \eqref{eq:contr} 矛盾。
+\end{proof}
+
+
+\section{非分裂标记}\label{sec:unsplit}
+
+对本原无重根多项式 $U\in\ZZ[T]$，记其次数为 $r$。取既约 $t=a/b$，$b>0$，$U(t)\ne0$，置
+\[
+                  R_U(t)=\sum_{q\mid b^r U(t)}\log q .
+\]
+以下量化 \cite[TeX 第 4329--4358 行]{Vojta} 所用的 Belyi 构造中的多项式步骤。对 $N\ge3$ 定义
+\begin{equation}\label{eq:unsplitconst}
+\begin{gathered}
+\begin{aligned}
+ F_N&=N!,& C_0&=C(N+1,2NF_N),\\
+ L_N&=2[4(N+1)^2]^N,& L_R&=3NF_NL_N,\\
+ L_A&=(2F_N+1)L_R+2F_N,& L_W&=N(L_R+2L_N+1),\\
+ L_V&=(NF_N+1)L_W+2NF_N,\\
+ \end{aligned}\\
+\begin{aligned}
+C'(N)&=(1+2NL_N)C_0\\
+ &\quad+NL_A+L_R+NL_V .
+\end{aligned}
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:unsplit}
+在 $\Ob$ 下，若 $3\le r\le N$ 且 $1\le n\le N$，则
+\[
+ R_U(t)\ge (r-2-1/(2n))h(t)-C'(N)(1+h(U)).
+\]
+\end{lemma}
+
+\begin{proof}
+从 $U$ 的根和无穷远开始。若有 $l>0$ 个非有理标记，取恰以这些点为单根的首一多项式 $f$。由 Galois 稳定性，它有有理系数且 $l\ge2$。用原集合的像加上 $f$ 的全部分支值替代原集合。原来 $l$ 个根合并至零，新增有限分支值至多为 $l-1$ 个。故集合大小不增，非有理标记数严格下降。最终集合 $M$ 的点均有理，它包含首一复合多项式 $\varphi$ 的全部分支值和初始各标记的像。空复合取恒等映射。因各步次数严格递减，总次数 $d$ 至多为 $F_N$。记 $E=(\varphi^{-1}M)_{\rm red}$，由 Riemann--Hurwitz 公式得
+\[
+                 \# E=d(\#M-2)+2,\qquad 3\le\#M\le N+1 .
+\]
+下界来自 $E$ 已含 $r+1$ 个点。
+
+置 $H_U=1+h(U)$。维持整数 $B\ge2$，使每个有限标记 $\alpha$ 均满足 $|\alpha|\le B$ 且 $B\alpha$ 为代数整数。由根界和首项系数清分母可取初值 $B=2|\lc U|\|U\|_\infty$，故 $\log B\le2H_U$。在次数 $l$ 的一步置 $q=B^l$。由对称函数知 $qf\in\ZZ[T]$，且 $\log\|qf\|_1\le3l\log B$。由 Gauss--Lucas 定理，每个有限临界点 $\xi$ 满足 $|\xi|\le B$，由 $q f'$ 知 $lq\xi$ 为代数整数。旧标记也满足相同约束。因此 $q(lq)^l f(\xi)$ 为代数整数，且 $|f(\xi)|\le(2B)^l$。可取
+\[
+ B_{\rm next}=q(lq)^l(2B)^l,\qquad
+ \log B_{\rm next}\le4(N+1)^2\log B .
+\]
+至多有 $N$ 步，故全程 $\log B\le L_N H_U$。终点的既约有限标记 $u/v$ 满足 $v\mid B$，$|u|\le B^2$，从而 $\sum_{m\in M}h(m)\le2NL_N H_U$。
+
+写 $\varphi=P/Q$，其中 $P\in\ZZ[T]$，$Q=\lc P>0$。自 $P=T,Q=1$ 起，更新为 $Q_{\rm next}=qQ^l$、$P_{\rm next}=\sum_j [T^j](qf)P^jQ^{l-j}$。故新的 $\log\|P\|_1$ 至多为 $l\log\|P\|_1+3l\log B$。每个后缀次数乘积至多为 $F_N$，于是 $\log Q\le\log\|P\|_1\le L_RH_U$。置
+\[
+                    W=\prod_{u/v\in M,\ v>0}(vP-uQ).
+\]
+令 $V$ 为本原无重根多项式，其根恰为 $E$ 中不属于 $U$ 的根的有限点。空集时取 $V=1$。每个因子的范数至多为 $2B^2\|P\|_1$，故 $\deg W\le NF_N$，$\log\|W\|_1\le L_WH_U$。由 Gauss 引理，$V$ 在整数环上整除 $W$。其首项系数的模至多为 $\|W\|_1$，根的模至多为 $1+\|W\|_1$。从而
+\[
+ \log\|V\|_1\le L_V H_U,\qquad
+              \deg V+1=d(\#M-2)+2-r .
+\]
+若 $W(t)=0$，则由 $U(t)\ne0$ 得 $V(t)=0$。当 $t=0$ 时高度为零。若 $t\ne0$，在 $V$ 中除去 $T$ 的全部幂因子，再用有理根定理得 $h(t)\le\log\|V\|_1$。此情形由 $NL_VH_U$ 覆盖。若 $W(t)\ne0$，则 $\varphi(t)$ 是 $M$ 之外的有限点。
+
+此时取坐标 $A_1=b^dP(a/b)$、$A_2=Qb^d$。其最大公因数整除 $Q^{d+1}$。事实上若某素数处 $v_q(b)>v_q(Q)$，则 $A_1$ 中首项 $Qa^d$ 的赋值严格最小，否则 $v_q(A_2)\le(d+1)v_q(Q)$。若 $|a|\le4\|P\|_1 b$，用第二坐标作下界。反之各根模长至多为 $2\|P\|_1$，有 $|A_1|\ge Q(|a|/2)^d$。因此
+\[
+ h(\varphi(t))\ge d h(t)-(2d+1)\log\|P\|_1-d\log4
+                           \ge d h(t)-L_A H_U .
+\]
+在 $q\nmid Q$ 处，与无穷远相遇要求 $q\mid b$，与有限标记 $u/v$ 相遇要求 $q\mid vA_1-uA_2$。若 $q\nmid v$，由首项可见因子 $vP-uQ$ 模 $q$ 非零，否则由常数值可见。因此 $W$ 的内容在该处为单位。将 $W$ 分解后齐次化可知，这样的有限接触素数必整除 $U$ 或 $V$ 的齐次值。有
+\[
+ R_M(\varphi(t))\le R_U(t)+(\deg V+1)h(t)+\log\|V\|_1+\log Q .
+\]
+对 $\varphi(t)$ 以 $1/R=1/(2NF_N)$ 应用 \eqref{eq:split}。其高度系数为正且至多为 $N$。利用 $\deg V+1$ 的公式扣去额外次数。所得系数为 $r-2-d/(2NF_N)\ge r-2-1/(2n)$，总误差至多为 $C'(N)H_U$。
+\end{proof}
+
+
+\section{奇异平面曲线的逐支计数}\label{sec:normal}
+
+本节的上界无条件成立。投影及辅助函数的思路来自 \cite[TeX 第 6291--6642 行]{ABC}。我们用 Grauert--Remmert 型迭代（见 \cite{BDS}）和有限的有理线性代数计算正规化，使论证适用于奇异平面模型，同时追踪高度损失。
+
+\begin{proposition}\label{prop:normal}
+设 $G(T,Y,Z)$ 是本原整系数齐次式，次数 $4\le n\le N$，几何不可约，正规化亏格 $g\ge2$。设 $a_0=G(0,1,0)\ne0$ 且 $G(1,Y,0)$ 无重根。置
+\[
+ G_0=G(T,Y,1)/a_0,\quad D=\disc_Y G_0,\quad
+ U=\operatorname{rad}_{\QQ[T]}D,\quad r=\deg U,\quad V_N=2^{N^{1000}},
+\]
+其中 $U$ 取本原整数代表。则 $3\le r\le n(n-1)$，$h(U)\le V_N(1+h(G))$。若有理点 $P=[t:y:1]$ 满足 $D(t)\ne0$，则
+\begin{equation}\label{eq:upper}
+ R_U(t)\le\left(r-2-\frac{2g-2}{n}+\frac1{4n}\right)h(t)
+                                +V_N(1+h(G)).
+\end{equation}
+所有仿射有理点均满足 $h(P)\le h(t)+h(G)+\log(n+2)$。若 $D(t)=0$，则由有理根定理得 $h(t)\le h(U)$。若有理点在无穷远，写成 $[1:y:0]$ 后对 $G(1,Y,0)$ 应用同一定理，得 $h(P)\le h(G)$。
+\end{proposition}
+
+\begin{proof}
+投影到 $[T:Z]$ 的次数为 $n$，无穷远纤维有 $n$ 个互异的光滑无分歧点，那里 $Z/T$ 为参数。将根之差缩放可得
+\[
+ v^{n(n-1)}D(1/v)=\disc_Y(G(1,Y,v)/a_0).
+\]
+因此 $d=\deg D=n(n-1)$，$U$ 的根包含每个分支值，也可能含有奇点产生的额外值。令 $m$ 表示正规化上方落在这 $r$ 个值上的几何点数。由 Riemann--Hurwitz 公式得
+\begin{equation}\label{eq:branches}
+                  m=nr-(2g-2+2n),\qquad r\ge3 .
+\end{equation}
+事实上 $U$ 的每个根 $\tau$ 贡献 $n-\sum_{Q\mapsto\tau}(e_Q-1)$ 个点。即使是由奇点产生的额外判别式根，不同的分支也分别计数。
+将 $t=a/b$ 既约且取 $b>0$，置 $M=\max(|a|,b)$，$c=by$。$c$ 是 $G(a,Y,b)$ 的根，故 $a_0c\in\ZZ$。在 $c/M$ 处对 $G(a/M,Y,b/M)$ 使用初等根界，得坐标 $(a_0a,a_0c,a_0b)$ 的最大绝对值至多为 $(n+2)e^{h(G)}M$，这证明了高度比较。
+
+\paragraph{计算正规化} 置 $A=\QQ[T,Y]/(G_0)$，令 $\widetilde A$ 为 $\QQ[T]$ 在扩域 $\operatorname{Frac}A$ 中的整闭包。幂基的迹配对行列式为 $D$。若 $x$ 为整元，各 $\Tr(xY^j)$ 均在 $\QQ[T]$ 中，故由伴随矩阵得
+\[
+                  A\subset\widetilde A\subset D^{-1}A .
+\]
+从 $B=A$ 开始，迭代理想的自同态环构造
+\[
+ I_B=\sqrt{DB},\qquad B^+=\{x\in\operatorname{Frac}A:x I_B\subset I_B\}.
+\]
+对有限生成的忠实 $B$-模 $I_B$ 用行列式技巧，得到 $B\subset B^+\subset\widetilde A$。若 $\widetilde A/B\ne0$，它被 $D$ 湮灭，因 $B/DB$ 的幂零根为幂零理想，故也被 $I_B$ 的某次幂湮灭。取被 $I_B$ 湮灭的一个非零类，提升为 $x\in\widetilde A$。则 $xI_B\subset B\cap\sqrt{D\widetilde A}=I_B$，后一个等号由整扩张中每个素理想都是某个上方素理想的收缩这一事实得到。故未达正规化时每步严格增大，而严格步数至多为 $nd=\dim_\QQ(D^{-1}A/A)$。
+
+具体的有限运算如下。在 $D^{-1}A/A$ 中表示 $B/A$。在向量空间 $D^{-1}A/DA$ 里用 $P/D$ 作代表，要求 $\deg_Y P<n$，各系数均模 $D^2$ 取余。加入 $A/DA$ 的标准代表得 $B/DA$，再商去 $D$ 乘 $B/A$ 代表的像即得 $B/DB$。在分式域中计算所选提升之积，模 $G_0$ 降幂后再投至 $B/DB$。不要求环境向量空间有环结构。这个有限代数的乘法迹配对核恰为幂零根。因为扩到代数闭域后各局部因子的迹为长度乘剩余值，特征零下长度非零。将核取回 $B/DA$，再加入 $DY^j$（$0\le j<n$），便给出 $I_B$ 的 $\QQ[T]$-生成元。检验 $xI_B\subset I_B$ 时以模 $A$ 的一般代表表示 $x$。对每个生成元 $w$，将 $D^2xw$ 降幂，要求各系数被 $D$ 整除，再在表示 $I_B/DA$ 的子空间中检验商模 $D^2$ 的隶属关系。全部条件均为线性。
+
+终止时令 $I=\sqrt{D\widetilde A}$，所得生成元为 $w_i=P_i/D$，$1\le i\le l$。在每条所计几何分支上，$w_i$ 的阶至少为一，而 $U$ 的阶等于分歧指数，至多为 $n$。于是
+\begin{equation}\label{eq:integral}
+           \rho_i=w_i^n/U\in\widetilde A
+\end{equation}
+这是正规化仿射曲线上的离散赋值判据。
+
+\paragraph{在所有分支消失的恒等式} 置 $\beta=8n^2$，$k=8nm+n$。在约化点上按剩余次数加权求长度和，得商 $\widetilde A/I^\beta$ 的维数为 $\beta m$。满足 $j<n$、$i+j\le k$ 的单项式 $T^iY^j$ 在 $A$ 中独立，共 $n(k+1)-n(n-1)/2>\beta m$ 个。因此存在非零本原整系数组合 $R$ 属于 $I^\beta$。为便于求值，需要恒等式
+\begin{equation}\label{eq:certR}
+ R=\sum_\nu c_\nu T^{a_\nu}\prod_{j=1}^{\beta} w_{i_{\nu,j}}
+                       +D^\beta S,\qquad c_\nu\in\QQ,\quad S\in A .
+\end{equation}
+为构造此式，使用 $D^\beta A\subset I^\beta\subset D^{-\beta}A$。在 $A/D^{2\beta}A$ 中置
+\[
+ V_0=\langle T^a:0\le a<2\beta d\rangle_\QQ,\qquad
+ V_{j+1}=\sum_i P_i V_j .
+\]
+每步保留实际乘积中线性独立的一组列。因 $w_i$ 在 $\QQ[T]$ 上生成，且系数可模 $D^{2\beta}$ 取余，乘 $D^\beta$ 使 $I^\beta/D^\beta A$ 与 $V_\beta$ 等同。通过求核将 $D^\beta R$ 表为这些列的线性组合，取 $R$ 坐标非零的向量。把 $R$ 本原化并同步缩放其余系数。重算保留的乘积而不模 $D^{2\beta}$，相减后精确除以 $D^{2\beta}$ 即得 $S$。
+
+
+\paragraph{在有限素数处求值} 将 $a_0\lc U$ 的素因子以及 $D,D/U,c_\nu,S$ 和各 $\rho_i$ 在 $\QQ(T)$ 上的乘法特征多项式 $C_i(T,Z)$ 的系数分母素因子列为坏素数。由 \eqref{eq:integral}，这些特征多项式对 $Z$ 首一且系数在 $\QQ[T]$ 中。因 $D(t)\ne0$，所有恒等式均可在 $A[1/D]$ 中于 $P$ 求值。若一个好素数计入 $R_U(t)$，由 $U$ 的首项系数可知它不整除 $b$。故 $t,y$ 在该处整，$v_q(U(t))\ge1$，首一方程给出 $v_q(\rho_i(P))\ge0$。从而 $v_q(w_i(P))\ge1/n$，由 $w_i(P)$ 为有理数得其赋值至少为一。还有 $v_q(D(t))\ge1$。由 \eqref{eq:certR} 得 $v_q(R(t,y))\ge\beta$。
+
+若 $R(t,y)\ne0$，则非零整数 $(a_0b)^kR(t,y)$ 对每个计入的好素数至少有 $\beta$ 阶。其模长对数至多为
+\[
+      k h(t)+h(R)+k(h(G)+\log(n+2))+2\log(k+1),
+\]
+这里用了证明开头约分前的坐标界。除以 $\beta$ 并加上坏素数的对数和，所得斜率为
+\[
+       k/\beta=m/n+1/(8n)=r-2-(2g-2)/n+1/(8n).
+\]
+若 $R(t,y)=0$，则幂基上乘 $R$ 的行列式 $\mathcal N_R(T)$ 非零，因为泛纤维代数为域。它在 $t$ 处消失，因为在 $y$ 处求值使特化后乘 $R$ 的线性映射的整个像为零，而把 $1$ 送到 $1$。因此由有理根定理 $h(t)\le h(\mathcal N_R)$，且 $R_U(t)\le r h(t)+h(U)+\log(r+1)$。此情形可全计入加法常数。
+
+\paragraph{显式高度核算} 为使 $1+h(G)$ 的系数完全数值化，以下给出宽裕的运算界。单个有理数的大小记为其既约高度加一。一次四则运算使结果大小至多为两输入较大者的两倍，除法要求除数非零。长度 $s_0$ 的有理向量本原化时，连同伴随系数一起计算，最大大小至多乘 $4(s_0+1)$。事实上先乘各分母之积，再除以不超过所得最大模长的公因数，对伴随系数也作同一缩放即可。
+
+有 $d<N^2$、$\beta\le N^4$、$m\le nd$、$k<N^7$。按 $G_0$ 消去 $Y^n$ 不增加总次数。各代表 $P_i/D$ 的分子次数可取 $<3N^2$，包括 $DY^j$。在 \eqref{eq:certR} 中，未取余的乘积分子次数 $\le2\beta d+3\beta N^2$，$D^\beta R$ 次数 $\le\beta d+k$。为计算 $C_i$，构造矩阵 $H_i$，列为 $P_i^nY^j$（$0\le j<n$）的降幂代表。置 $q_i=D^nU$，计算
+\[
+                C_i(T,Z)=\det(q_i Z\,{\rm Id}-H_i)/q_i^n .
+\]
+分子关于 $T$ 的次数 $<4N^4$，关于 $Z$ 的次数至多为 $n$。行列式 $\mathcal N_R$ 次数至多为 $n(k+n-1)$。用 Sylvester 行列式计算 $D$，用辗转相除法求 $U$。所有多项式系数表至多需要两个变量，每个变量的次数 $<J_*=N^{12}$。多项式矩阵的行列式可在从零起的连续整数上插值取得。
+
+正规化至多 $nd+1$ 轮，每轮环境维数 $2nd$，且 $l\le2nd+n<N^4$。每次稳定性检验有 $nd$ 个未知数，由余数与子空间隶属条件每个生成元至多产生 $3nd$ 个约束。每个乘积阶段至多有 $l(2\beta nd)<N^{12}$ 个候选列，列长 $2\beta nd<N^8$，最终系统另加至多 $n(k+1)<N^9$ 列。所有矩阵的长边均小于 $N^{30}$。一次多项式卷积、带余除法、降幂、一次矩阵消元或一次行列式插值均少于 $N^{200}$ 次有理运算。例如直接二元卷积和三角降幂每步至多用 $10(J_*+1)^4$ 次，消元至多 $10(N^{30})^4$ 次，插值至多在 $(J_*+1)^2$ 个点求阶数 $\le2n$ 的行列式，再沿各方向解一元 Vandermonde 系统。
+
+这样的步骤总数小于 $N^{100}$。正规化每轮可循环遍历至多 $(2nd+n)^3$ 个下标元组，用矩阵乘法或解方程计算乘法表、迹及隶属检验。乘积候选列共 $\le\beta N^{12}$ 个，重算所选列至多作 $(2\beta nd)\beta$ 次乘法，特征多项式少于 $N^4$ 个，辗转相除至多 $2N^2+1$ 步。因此标量运算少于 $N^{300}$ 次。计入插值点，初始大小取 $\le N^{30}(1+h(G))$，另容许 $U,R,\mathcal N_R$ 的本原化，所得各项所需大小均受下式控制
+\[
+                         H_1=2^{N^{500}}(1+h(G)).
+\]
+由上述表格尺寸，坏素数清单用到的标量少于 $N^{100}$ 个。其分母素因子的对数和用高度估计，$a_0,\lc U$ 用整数界处理。在两种求值情形中，加法代价合计 $\le N^{110}H_1<V_N(1+h(G))$。这证明了命题，其中斜率已放宽为 \eqref{eq:upper} 所示。
+\end{proof}
+
+
+\section{提升平面方程并控制坏纤维}\label{sec:lift}
+
+\begin{proposition}\label{prop:lift}
+设四有理距离点满足非零有理方程 $J(x,y)=0$，次数至多为 $E_0\ge1$。置 $k=E_0+10$，$\beta=1+h(J)$，$F=k^{40}$，$N=k^4$。对任一组符号，至少有下列一种情形成立。
+\begin{enumerate}
+\item $H\le F\beta$.
+\item 带号点落在 $\Ex^{\rm sm}$ 中。
+\item 存在命题~\ref{prop:normal} 所述平面模型 $G$，其次数 $n\le N$，正规化亏格 $g\ge2$，并有避开判别式的有理点 $P=[t:y_1:1]$，满足
+\[
+                 h(G)\le F\beta,\qquad H\le F(\beta+h(P)).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+对次数 $\le D$ 的非零二元整数多项式 $B$，每个本原整系数因子 $A$ 均满足
+\begin{equation}\label{eq:factor}
+         h(A)\le (D(D+1)+1)(\log\|B\|_1+\log4).
+\end{equation}
+事实上将两变量换为 $X,X^{D+1}$，各因子和乘积内不同单项式仍互异，特化后次数 $\le D(D+1)$。特化因子的首项系数模长至多为 $\|B\|_1$，各根模长至多为 $1+\|B\|_1$。按根展开即可。另若总次数为 $d$ 的整多项式满足 $b(t,v)=0$、$b(t,V)\ne0$，则清分母再用有理根定理得 $h(v)\le d h(t)+\log\|b\|_1$。对平面点的本原坐标 $[X:Y:Q]$，用坐标对 $((1-\ii)(X+\ii Y)-Q,Q)$ 可得
+\[
+                        H\le h([x:y:1])+\log4 .
+\]
+
+\paragraph{有限自由代数} 将 $J$ 本原化并取无重因子部分，再去掉整除任一距离平方 $q_i=(x-a_i)^2+(y-b_i)^2$ 的不可约因子。因四距均非零，实际点仍保留。称所得多项式为 $J_0$，次数 $1\le e\le E_0$。取整数 $0\le l\le e$ 令其最高次齐次部分在 $(-l,1)$ 非零，这至多排除 $e$ 个值。置
+\[
+ T=x+ly,\quad V=y,\quad b(T,V)=J_0(T-lV,V),\qquad
+             a=[V^e]b\in\ZZ\setminus\{0\}.
+\]
+由 \eqref{eq:factor} 和剪切代入的系数增长因子 $(1+l)^e$，$S_b=\|b\|_1$ 满足 $\log S_b\le k^5\beta$。这里因式分解前 $\log\|J\|_1\le h(J)+2\log(E_0+1)$，由最大模范数转回系数和至多增加 $2\log(e+1)$。对 $t_0=x+ly$，利用 $y$ 的有理根界和逆剪切得到
+\begin{equation}\label{eq:shear}
+ H\le h(t_0)+h(y)+\log(4(1+l))\le k h(t_0)+k^6\beta .
+\end{equation}
+写 $f_i=q_i(T-lV,V)$。在 $\QQ[T]$ 上取
+\[
+ \mathcal A=\QQ[T,V,r_1,\ldots,r_4]/(b/a,\ r_i^2-f_i\ (1\le i\le4)).
+\]
+其自由基是 $V^j\prod r_i^{\epsilon_i}$，其中 $0\le j<e$，$\epsilon_i\in\{0,1\}$。秩为 $d=16e\le k^2$。在 $\overline{\QQ(T)}$ 上的 $d$ 个点互异，因为 $b$ 无重因子、首项系数为常数且与各 $f_i$ 互素。自由性使该代数嵌入其约化泛纤维。
+
+\paragraph{有效本原元} 记 $M_z$ 为在上述基下乘 $z$ 的矩阵。取整数 $0\le m\le4\binom d2\le k^5$ 使 $w=V+\sum_{i=1}^4m^i r_i$ 分离泛纤维各点。对每对不同的点，非零的差多项式至多排除四个整数。置
+\[
+        B(T,W)=\det(a^2W\,{\rm Id}-a^2M_w),\qquad
+        \Delta(T)=\Res_W(B,\partial_W B).
+\]
+这里 $\deg_W B=d$ 且首项系数为 $a^{2d}$，由分离性有 $\Delta\ne0$。两式均为整系数，且
+\begin{equation}\label{eq:norm}
+ \begin{aligned}
+ \deg B&\le d(2e+2)\le k^4,&\log\|B\|_1&\le k^{10}\beta,\\
+ \deg\Delta&\le k^7,&\log\|\Delta\|_1&\le k^{14}\beta .
+ \end{aligned}
+\end{equation}
+事实上按 $V^e$ 降幂可知 $A_V=aM_V$ 为整矩阵，各元素次数 $\le e$，系数范数 $\le S_b$。乘 $r_i$ 切换其指数，原指数为一时乘以 $f_i$。对 $a^2M_{r_i}$，相应的块用 $\sum_{j=0}^2([V^j]f_i)a^{2-j}A_V^j$ 计算。因 $\|f_i\|_1\le(2+l)^2+4\le2k^2$，各元素次数 $\le2e+2$，范数 $\le2k^2dS_b^2$。故 $B$ 的行列式中各元素的范数 $\le(2+8k^{24})S_b^2$。展开行列式至多有 $d!$ 个乘积。$\Delta$ 的 Sylvester 行列式阶数至多为 $2d$，各元素范数至多为 $d\|B\|_1$，由此得 \eqref{eq:norm}。若 $\Delta(t_0)=0$，由 \eqref{eq:shear} 得 $H\le k^{16}\beta$。
+
+在这组纤维之外有同构
+\begin{equation}\label{eq:mono}
+      \QQ[T,1/\Delta,W]/(B)\longrightarrow\mathcal A[1/\Delta],
+                            \qquad W\longmapsto w .
+\end{equation}
+事实上令 $J_w$ 为 $1,w,\ldots,w^{d-1}$ 在原基下的列矩阵，$\mathcal T$ 为原基的迹矩阵，则 $\det(J_w^{\mathsf t}\mathcal T J_w)$ 等于 $B/a^{2d}$ 的判别式，即 $\Delta$ 乘一个非零常数。因此 $\det J_w$ 成为单位，再用 Cayley--Hamilton 定理即得所示同构。这也控制了该开集上逆映射的全部分母。
+
+
+\paragraph{分量的下降} 设 $\Delta(t_0)\ne0$。范数模型上的点 $P'=[t_0:w_*:1]$ 有理，且 $\partial_W B(t_0,w_*)\ne0$。故它光滑且只属于一个几何分量。所有 Galois 共轭分量均含同一个点，故该分量被固定。将一个非零系数归一为一，得到有理方程。记其本原齐次化为 $G'$。由 \eqref{eq:factor} 和 \eqref{eq:norm}，
+\[
+               n=\deg G'\le k^4,\qquad h(G')\le k^{20}\beta .
+\]
+按事先给定的符号取 $w_*=y+\sum_{i=1}^4m^ir_i$。同构 \eqref{eq:mono} 将 $(t_0,w_*)$ 送回同一个带号点。在 \eqref{eq:surface} 的 $t=1$ 图中，平面坐标由 $2x=a^2-b^2+1$、$2y=a^2-d^2+1$ 恢复。由此仿射等同可知，取射影闭包不改变该点处的局部环。故 $[1:r_1:r_2:r_3:r_4]$ 是此分量的光滑点，在正规化上有唯一的有理原像。该曲线的射影闭包几何整且定义在 $\QQ$ 上，函数域与 $G'$ 相同。若其正规化亏格至多一，就得到第二种情形。否则由算术亏格上界 $(n-1)(n-2)/2$ 知 $n\ge4$。
+
+选一个元素均在 $\{0,\ldots,3n^2\}$ 内的三阶整数矩阵 $M$，使 $G=G'\circ M$ 满足
+\[
+       \det M\cdot G(0,1,0)\cdot
+            \Res_Y(G(1,Y,0),\partial_YG(1,Y,0))\ne0 .
+\]
+事实上曲线外一点确定可分投影，其直线束中存在与曲线交于 $n$ 个不同点的直线。以此线为无穷远线，中心为第二坐标点。故上述关于九个元素的多项式非零，次数 $\le2n^2+3\le3n^2$。逐变量应用一元根数界说明所给网格足够。将 $G$ 本原化，取 $P=M^{-1}P'$。展开系数并用 $P'=MP$ 得
+\[
+ \begin{aligned}
+ h(G)&\le h(G')+2\log(n+1)+n\log(9n^2)\le k^{22}\beta,\\
+ h(t_0)&\le h(P)+\log(9n^2),\qquad H\le k h(P)+k^7\beta .
+ \end{aligned}
+\]
+无穷远点 $P=[1:y_1:0]$ 由有理根定理满足 $h(P)\le h(G)$。若仿射点处新判别式消失，$t$ 为 $\Res_Y(G(T,Y,1),\partial_YG(T,Y,1))$ 的有理根，该式非零且系数范数的对数至多为
+\[
+             2n\big(\log(2n)+\log n+\log\|G\|_1\big)\le k^{28}\beta .
+\]
+于是 $h(t)\le k^{28}\beta$，由仿射高度比较 $h(P)\le k^{34}\beta$。两种情形均有 $H\le k^{36}\beta$。其余点均满足第三种情形。
+\end{proof}
+
+\section{全平面统一的显式高度}\label{sec:combine}
+
+为明确起见，将求值顺序汇总如下。使用引理~\ref{lem:elim} 的 $A_s(a)$ 和 \eqref{eq:Xi} 的 $\Xi$。先取 $A=640\cdot10^{16}$，按 \eqref{eq:E} 计算 $E,L_0$。再置
+\begin{equation}\label{eq:combine1}
+\begin{gathered}
+ E_0=2E,\quad F=(E_0+10)^{40},\quad
+ N=(E_0+10)^4,\\
+ N_1=N(N-1),\qquad V=2^{N^{1000}},\qquad C'=C'(N_1).
+\end{gathered}
+\end{equation}
+求 $C'$ 时在 \eqref{eq:unsplitconst} 中代入 $N_1$，其中 $C_0=C(N_1+1,2N_1 N_1!)$ 由 \eqref{eq:splitconst} 给出。后者使用其自身的局部参数 $s,A,E,L$。最后定义
+\begin{equation}\label{eq:combine2}
+\begin{gathered}
+ P_0=10N(V+1)(C'+1),\qquad W=4F^2(P_0+1),\\
+ L=\max(L_0,10W),\qquad \boxed{\Hiso=\Xi(L)} .
+\end{gathered}
+\end{equation}
+这些均是有限整数运算，包括迭代次数极大的递推。定义该界不需要辅助方程或任何曲线系数。
+
+\begin{proof}[定理~\ref{thm:height} 的证明]
+假设 $H>\Hiso$。由命题~\ref{prop:square} 取次数 $\le E_0$ 的 $J$，使 $\beta=1+h(J)\le1+3H/L$。对给定符号应用命题~\ref{prop:lift}。第二种情形直接得到所求，第一种给出 $H\le W\beta$。第三种情形取命题~\ref{prop:normal} 的标记。此时 $U$ 为判别式的本原无重因子部分，$U(t)\ne0$，$3\le r\le N_1$、$n\le N\le N_1$ 且 $h(U)\le V(1+h(G))$。由引理~\ref{lem:unsplit} 和 \eqref{eq:upper} 得
+\[
+ \begin{aligned}
+ \left(r-2-\frac1{2n}\right)h(t)-C'(1+h(U))
+ &\le R_U(t)\\
+ &\le\left(r-2-\frac{2g-2}{n}+\frac1{4n}\right)h(t)
+                      +V(1+h(G)).
+ \end{aligned}
+\]
+因 $g\ge2$，两斜率之差至少为 $5/(4n)$。故
+\[
+ \frac5{4n}h(t)\le[V+C'(1+V)](1+h(G)),\qquad
+                h(P)\le P_0(1+h(G))
+\]
+其中使用了命题~\ref{prop:normal} 的仿射高度比较。于是 $H\le F(\beta+P_0(1+F\beta))\le W\beta$。因此两种给出高度界的情形均导致
+\[
+                H\le W+3WH/L\le W+3H/10 ,
+\]
+但 $H>\Xi(L)>L\ge10W$，矛盾。故只余曲线光滑点分支。此论证不判定哪些低亏格曲线具有有理点。
+\end{proof}
+
+
+\section{列举与条件判定算法}\label{sec:decision}
+
+\subsection{有限搜索盒}\label{sec:box}
+% LEAN-BOX: shared denominator, signed numerators, integral surface equations.
+\begin{lemma}\label{lem:box}
+设 $T\ge0$ 为整数。高度 $H\le T$ 的解在 \eqref{eq:surface} 中有带号表示 $[e:n_1:n_2:n_3:n_4]$，满足
+\begin{equation}\label{eq:box}
+                   1\le e\le 2\cdot3^T,\qquad
+              0<|n_i|\le2\cdot3^T\quad(1\le i\le4).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+对高斯整数给出的\emph{任意}表示 $u=C/D$，$D\ne0$，带号距离 $r_i$ 满足 $2ND\,r_i^2=N(C-\eta_iD)\in\ZZ$。逐个约为既约分数即得 $\operatorname{den}(r_i)^2\mid 2ND$。取正分母的最小公倍数 $e$，逐素数即有 $e^2\mid 2ND$。现在选择 \eqref{eq:gauss} 的本原表示，故 $|C|,|D|\le\exp(T)\le3^T$。于是 $e^2\le2\cdot3^{2T}$，而整数 $n_i=e r_i$ 满足
+\[
+            n_i^2\le N(C-\eta_iD)\le (|C|+|D|)^2\le4\cdot3^{2T}.
+\]
+这就证明了 \eqref{eq:box}。
+\end{proof}
+
+在有界分支取 $T=\Hiso$，对 \eqref{eq:box} 中全部元组用整数运算检验 \eqref{eq:surface} 的两个齐次方程。任何满足方程的元组除以 $e$ 后，由第~\ref{sec:results} 节的反解都给出有理坐标。实际实数距离为 $|n_i|/e$。无须再核对找到的点的高度。盒内无解只排除有界分支。
+
+\subsection{列举全部几何曲线}\label{sec:list}
+现完成定理~\ref{thm:geom} 的无条件断言。第~\ref{sec:fibers} 节给出所有不同像曲线两投影次数总和的界 $4M_*$。为方便起见取较大的整数界 $B_*=10^{93}$。只需求出可能的像，因为去掉标记后的十六次有限覆盖随后可分解并正规化。以下在 $\overline{\QQ}$ 上用代数数运算进行。
+
+对每对总和至多为 $B_*$ 的正双次数，参数化不可约双齐次方程，按固定次序将首个非零系数归一为一。排除所有真双次数的分解即可用可构造条件表示不可约性。要求存在从 $\PP^1$ 或系数待定的光滑三次曲线 $Y^2=X^3+AX+B$ 到该像的非常值映射。在源曲线上要求有非常值有理函数 $u,w$ 及四个非零有理函数 $r_\eta$，满足像方程和 \eqref{eq:four}。允许次数至多为 $D_*=16B_*$ 的函数已经足够。事实上可以取一条低亏格提升的正规化为源，因为在代数闭域上光滑射影亏格零曲线同构于射影直线，光滑射影亏格一曲线有点。它到像的次数至多为 $16$，第~\ref{sec:fibers} 节的极点估计也控制每个 $r_\eta$。
+
+在直线上取次数 $\le D_*$ 的分子分母。在三次曲线上，以至多 $D_*$ 个因子 $X-X(P)$ 的乘积清掉有限极点，每个有限极点按其阶重复。所得分子只在原点有至多 $3D_*$ 阶极点，可写成 $P_1(X)+YP_2(X)$，多项式次数均至多为 $3D_*$，因为 $X,Y$ 的极阶为二、三，两种单项式的极阶互异。分母允许一般的次数 $\le D_*$ 的 $X$ 多项式。这个模板即使容许次数更大的函数也无妨。清分母，模三次关系降幂后比较系数。非零、光滑和非常值均可用可构造条件表示。恒等式的任何解都给出到一条与 $S^\circ$ 相交的提升的非常值映射。正规化后，Riemann--Hurwitz 公式迫使该提升的亏格至多为一。
+
+代数闭域上的有效消元将这些条件投影到归一后的像方程系数。由已证次数界所得集合有限，故可求零维闭包并列出解，必要时再检验条件。可用量词消去，再将多项式系统分解为局部闭集，用逆变量表示不等于零的条件。定义在 $\overline{\QQ}$ 上的有限可构造集在更大的代数闭域内不会增加新点。对每条像，在无标记开集上分解其原像，把各分量在 \eqref{eq:surface} 中取闭包、正规化，只保留亏格至多一的分量。从开集取闭包排除了边界分量。这些均为特征零中的有限多项式算法。例如一般的分离平面投影给出相同函数域，第~\ref{sec:normal} 节的正规化构造可经 \eqref{eq:branches} 计算亏格，其中 $m=\dim(\widetilde A/I)$。正规化计算和该等式也适用于亏格零和一，此时不要求 $r\ge3$。直线直接处理。由此得到所述几何名单。
+
+\subsection{有理定义的分量与删去的点}
+取包含各系数的公共正规数域，检验其 Galois 群在各分量理想上的作用，例如比较固定项序下的约化 Gröbner 基。由此辨认自身在有理数域定义的分量，并得到 $\QQ$ 上方程。非有理定义分量上的有理点必落在它与某个不同共轭分量的交集中。这样的交集有限。计算这些交集、其余所有两两交集和各约化曲线的奇异点集，后者也都有限。对所得代数点直接检验有理性和是否属于 $S^\circ$。在原模型上作此检验很重要，因为一个有理奇点在正规化上可能没有有理原像。
+
+对其余每个有理定义分量取 $\QQ$ 上的光滑射影正规化 $\nu:C\to\Gamma$。删去边界、奇点和所有已检验交点的原像。剩下的 $U_C$ 是某个可有效计算的有限集的补集，且与 $\Gamma$ 的相应开集同构。对所选平面投影产生的例外点，使用正规化映射或在局部图中计算其延拓也能一并处理。只需判定 $U_C(\QQ)$ 是否为空。亏格零时，反典范线性系把 $C$ 实现为 $\QQ$ 上光滑平面二次曲线。可用有理函数域上的线性代数求该线性系。由 Hasse--Minkowski 定理判定二次曲线，检验实位及包括二和坏约化素数在内的有限多个素数。等价地，可交织搜索有理点及局部障碍。一个有理点便可参数化该二次曲线，删去有限点后仍有无穷多个可用参数。
+
+
+在最终归约的实现中，也可把已经检验过、且在单个分量上光滑的交点保留在该分量的开集中。这会重复有限次检验，不改变判定结果。配套 Lean 代码采用这种约定。
+\subsection{尚无已知原点的亏格一曲线}\label{sec:torsor}
+设 $C$ 是 $\QQ$ 上几何整的光滑射影亏格一曲线，$J=\operatorname{Pic}^0_{C/\QQ}$，所求开集为 $U_C=C\setminus B_C$。删去的集合 $B_C$ 有限。我们使用 \cite[作者版第 3--4 页，\S\S1.4--1.5]{Stoll} 说明的固定整数 $n\ge2$ 的下降可计算性。对 $C$ 可以计算处处局部可解的 $n$-覆盖同构类的有限集 $\Sel^{(n)}(C)$。对椭圆曲线可以计算 $n$-Selmer 群。这些是理论上精确可行的算法，不要求统一的实用复杂度估计。雅可比簇及光滑曲线间映射可由代数方程构造。例如为求雅可比簇，可在有限 Galois 扩张上取一个代数点，用只在该点有二、三阶极点的函数把带基点曲线化为 Weierstrass 形，再下降其零次 Picard 群。共轭带基点模型通过平移改变原点而相互识别，诱导零次除子类上的下降同构。群上三倍单位元除子的线性系可用有限线性代数下降。
+
+回顾 $C$ 是 $J$ 下的扭子，其类为 $[C]\in H^1(\QQ,J)$。记
+\[
+ \Sha(J/\QQ)=
+ \ker\!\left(H^1(\QQ,J)\longrightarrow\prod_v H^1(\QQ_v,J)\right).
+\]
+取原曲线的 $m=\deg_{\PP^4}\Gamma$。不包含 $\Gamma$ 的有理超平面拉回到 $C$ 上，给出次数为 $m$ 的有理除子。因此 $m[C]=0$。具体地，取 $P_0\in C(\overline{\QQ})$，在与 $\operatorname{Pic}^1$ 的等同下 $C$ 的余循环为 $\sigma P_0-P_0$。在次数 $m$ 上使用 $mP_0$ 所得余循环为它的 $m$ 倍，而有理除子使此类平凡。
+
+一个 $n$-覆盖 $D\to C$ 是相对于乘 $n$ 映射的 $J$-扭子态射，在 $\overline{\QQ}$ 上相容地选择原点后即为乘 $n$ 映射。若源曲线处处局部可解，其类 $\beta$ 属于 $\Sha(J/\QQ)$，且
+\begin{equation}\label{eq:torsor}
+                              n\beta=[C].
+\end{equation}
+事实上取 $D$ 上一个原点的像为 $C$ 的原点，对每个 Galois 平移应用等变性即可。反过来，若 $\beta\in\Sha(J/\QQ)$ 满足 \eqref{eq:torsor}，取代表 $\beta$ 的扭子 $D$。沿 $[n]$ 推出所得的扭子类为 $n\beta$，因此它在 $\QQ$ 上与 $C$ 同构。将自然映射与该同构复合即得所需的覆盖。特别地，若 $C$ 有有理点，则每个 $n$ 都有这种覆盖。
+
+将 $C(\QQ)$ 的枚举与下列检验交织进行
+\[
+                  \Sel^{((2m)^k)}(C)=\varnothing,\qquad k=1,2,\ldots .
+\]
+第 $k$ 步检验下一段有限高度范围内的射影坐标，并完成所示有限下降。若某个局部域上无点，则这些 Selmer 集全空。否则，若 $C(\QQ)=\varnothing$，则 $0\ne[C]\in\Sha(J/\QQ)[m]$。选一个 $p\mid m$，使该类的 $p$ 主分量非零。若 \eqref{eq:torsor} 成立，就有 $mn\beta=0$，所以即使没有整个群有限的假设，$\beta$ 也有主分解。它的 $p$ 主分量必须经乘 $n=(2m)^k$ 后映到 $[C]$ 的非零主分量。但 $k$ 足够大时，这个 $n$ 湮灭整个有限群 $\Sha(J/\QQ)[p^\infty]$。由此矛盾可知某一步必得到空 Selmer 集。若 $m=1$，非零类情形本已不可能。若 $C$ 有有理点，枚举必找到一个。因此第一次搜索在所有情形下均终止，无需 $\Sha$ 的阶的上界。
+
+\subsection{找到有理点后的开集判断}\label{sec:rank}
+若找到的点属于 $U_C$，此分量直接给出肯定答案。特别地，若删去的集合没有有理点，找到的点必可使用。否则以该点为原点，在 $\QQ$ 上把 $C$ 与 $J$ 等同，同时迁移有限删点集。若已知有理删点，也可立即用作原点。将 $U_C(\QQ)$ 的点搜索与下列检验交织进行
+\begin{equation}\label{eq:ranktest}
+                        \#\Sel_{2^k}(J/\QQ)<2^k,\qquad k=1,2,\ldots .
+\end{equation}
+由 Kummer 正合列及局部条件定义得 \cite{Silverman}
+\[
+ 0\longrightarrow J(\QQ)/2^kJ(\QQ)
+ \longrightarrow \Sel_{2^k}(J/\QQ)
+ \longrightarrow\Sha(J/\QQ)[2^k]\longrightarrow0 .
+\]
+由 Mordell--Weil 定理，若秩为正，左群至少有 $2^k$ 个元素，\eqref{eq:ranktest} 不可能成立。删去有限点后仍有无穷多个有理点，因此搜索会成功。若秩为零，中间群的阶以 $\#J(\QQ)_{\rm tors}\,\#\Sha(J/\QQ)[2^\infty]$ 为上界，依假设有限。因此 \eqref{eq:ranktest} 最终成立，并证明秩为零。
+
+在此情形列出挠点，例如在整系数短 Weierstrass 模型 $Y^2=X^3+aX+b$ 上应用 Lutz--Nagell 定理。计入单位元及 $Y=0$ 的点。对其余挠点，$X,Y$ 为整数，且 $Y^2$ 整除非零判别式。对各个这样的 $Y$ 解三次方程即得有限候选表。此时一切有理点均为挠点，直接检验每个候选是否在曲线上以及是否被删去即可。这也处理了全部有理点均被排除的可能性。无需计算自由部分的生成元。
+在尚无原点的情形，只需取某个 $p\mid m$ 使 $[C]$ 的 $p$ 主分量非零，即能利用相应的有限性导出矛盾。已有原点后，秩零检验只需二主部。有限性用在终止性证明中，每个固定层的计算使用通常的有限下降。
+
+\begin{proof}[定理~\ref{thm:decision} 的证明]
+计算 \eqref{eq:combine1}--\eqref{eq:combine2}。运行有限盒搜索和有限几何列举，按前述方法检验例外有限集与各开曲线。找到解时返回肯定答案，所有检验完成且未找到解时返回否定答案。两个分支可以交织执行。每个肯定答案都来自 $S^\circ(\QQ)$ 的实际点。定理~\ref{thm:height} 和引理~\ref{lem:box} 保证覆盖每一个解。定理~\ref{thm:geom} 及每条亏格一曲线上的两个必停搜索给出所述假设下的终止性。这证明了条件可判定性。本文尚未穷尽搜索盒或曲线名单。
+\end{proof}
+
+
+\subsection{另一条条件推论}\label{sec:short}
+作为对照，下面在另一项外部输入下给出更短的可判定性论证。假设 \cite[TeX 第 252--284 行]{Vojta} 的定理 A，即完整的有效截断 Vojta 不等式，包括对正维簇可以预先指定加法常数的条款。保留定理~\ref{thm:decision} 的主部有限性假设。本段不使用第~\ref{sec:combine} 节的显式高度界。
+
+在 $\QQ(\ii)$ 上取 $T=\PP^1\times\PP^1$，以 $D_*$ 表示十条标记线之并。用二以外的通常乘积模型，排除无穷位和二上方的素位。相对于这个数域取次数界一、$A=\OO_T(1,1)$、$\varepsilon=1/2$、加法常数 $-2$。用标准生成单项式，$A$ 与 $K_T+D_*\sim\OO_T(3,3)$ 的高度分别为 $2H$ 和 $6H$。归一化判别式项为 $\tfrac12\log4$。由第~\ref{sec:square} 节的计数，若一个解落在计算出的真闭集以外，就有
+\[
+ 6H\le \log2+5H+(1/2-k_2)\log2+H-2 <6H .
+\]
+严格不等式只用到 $k_2\ge0$。因此全部解均在计算出的闭集中。在其仿射部分代入 \eqref{eq:gauss}，取系数实部或虚部中非零的一份。因仿射坐标变换在 $\QQ(\ii)$ 上可逆，便得到一个在所有解上消失的非零有理系数多项式。
+
+将其带号原像分解，检查孤立点、交点与奇点，对有理定义的分量按上文方法作正规化。对每条亏格至少二的光滑射影正规化曲线 $Y$，在 $\QQ$ 上再次应用定理 A，取空边界、次数界一、$A=K_Y$、$\varepsilon=1/2$ 和加法常数 $-1$。典范丛丰沛且由整体截面生成。两边使用同一个非负射影高度，故 $h_{K_Y}\le h_{K_Y}/2-1$ 不可能。所得的 $Y$ 的真闭子集有限且可计算。亏格零和一的分支使用前述检验。这条路线说明完整预印本结论的定性推论。本文的数值次数界和显式高度递推在前文各有独立的推导。
+
+\section*{Lean 核验范围}
+配套代码采用 Lean 4.36.0。它证明了实平面问题的等价变换、本原高斯坐标的存在、第~\ref{sec:square} 节的范数平方恒等式、公共分母搜索的正确性和从高度界到搜索盒的推论。它以精确有理数核对维数余量和全部二十九个截交比值，并从几何交数与投影输入推导总次数不等式。高度吸收与例外族有限性的形式化定理在陈述中明确列出假设。其中 \texttt{some\_empty\_level} 证明了无穷次整除的群论障碍，\texttt{small\_order\_iff} 在给定 Selmer 群阶公式下判定秩零，\texttt{runList\_spec} 证明了有限调度的正确性。
+
+最终声明 \texttt{UnitSquare.Reduction.conditional\_decision} 将算术检验与高度归约结合。输入包括分量名单、正规化资料、小高度方程定理、几何下降及上下两个接触估计。Witt 射流和交数构造、预印本的阻碍命题、具体名单的生成、Kummer 正合列和实际下降算法尚未在本项目中形式化。Lean 代码核验了部分证明，未在 \eqref{eq:combine2} 的界上运行判定程序。
+
+\section*{作者贡献与披露}
+第一作者 GPT 是人工智能系统。数学研究及中英文稿件起草主要由 GPT 完成。Zhang Yuchi 提出问题，指导研究重点，并负责后续人工审核。
+
+\begin{thebibliography}{9}
+
+\bibitem{BDS}
+J.~B\"ohm, W.~Decker and M.~Schulze,
+\emph{Local analysis of Grauert--Remmert-type normalization algorithms},
+Internat. J. Algebra Comput. \textbf{24} (2014), no.~1, 69--94.
+\href{https://arxiv.org/abs/1309.4620}{arXiv:1309.4620}.
+
+\bibitem{CTZ}
+P.~Corvaja, A.~Turchet and U.~Zannier,
+\emph{Rational distances from given rational points in the plane},
+Geom. Dedicata \textbf{219} (2025), article 59.
+\href{https://doi.org/10.1007/s10711-025-01019-0}{doi:10.1007/s10711-025-01019-0}.
+
+\bibitem{Fulton}
+W.~Fulton, \emph{Intersection Theory}, 2nd ed.,
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~2,
+Springer, 1998.
+
+\bibitem{ABC}
+OpenAI, \emph{The $abc$ conjecture}, preprint dated December 11, 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L6291-L6642}{固定版本源码，带标记曲线上的统一高度}。
+
+\bibitem{Vojta}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint dated December 11, 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex}{固定版本 TeX 源码}，
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L1345-L1409}{单目标阻碍命题}，
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L2795-L2814}{数值阈值}。
+正文行号均指所引固定版本。
+
+\bibitem{Silverman}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
+Graduate Texts in Mathematics, vol.~106, Springer, 2009.
+
+\bibitem{Stoll}
+M.~Stoll, \emph{Rational points on curves},
+J. Th\'eor. Nombres Bordeaux \textbf{23} (2011), no.~1, 257--277.
+\href{https://doi.org/10.5802/jtnb.760}{doi:10.5802/jtnb.760}.
+\href{https://mathe2.uni-bayreuth.de/stoll/papers/JA2009-paper.pdf#page=3}{作者版，\S\S1.4--1.5，第 3--4 页}。
+
+\bibitem{Witt}
+E.~Witt, \emph{Zyklische K\"orper und Algebren der Charakteristik $p$
+vom Grad $p^n$. Struktur diskret bewerteter perfekter K\"orper mit
+vollkommenem Restklassenk\"orper der Charakteristik $p$},
+J. reine angew. Math. \textbf{176} (1937), 126--140.
+\end{thebibliography}
+\end{document}
