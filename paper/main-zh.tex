@@ -57,7 +57,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-我们考察实平面中到单位正方形四个顶点的距离均为有理数的点。在 $\PP^4$ 的带号距离模型上，所有与距离曲面指定开集相交、几何亏格至多为一的几何整曲线，其次数之和小于 $10^{93}$。这个结论无条件成立。证明在两条亏格五曲线的乘积商上计算四十个节点所需的延拓条件，并对长度为 $29$ 的 Witt 向量使用带权交数估计。假设 OpenAI 预印本的单目标阻碍命题及其数值阈值成立，我们给出显式对数高度界，例外仅可能出现在一族固定且可有效列举的有理数域上低亏格曲线的光滑部分。再假设相关 Tate--Shafarevich 群的指定素数主分量有限，便得到终止的判定算法。本文尚未判定这样的点是否存在。
+我们考察实平面中到单位正方形四个顶点的距离均为有理数的点。在 $\PP^4$ 的带号距离模型上，所有与距离曲面指定开集相交、几何亏格至多为一的几何整曲线，其次数之和小于 $10^{93}$。这个结论无条件成立。证明在两条亏格五曲线的乘积商上计算四十个节点所需的延拓条件，并对长度为 $29$ 的 Witt 向量使用带权交数估计。假设 OpenAI 预印本的单目标阻碍命题及其数值阈值成立，我们给出显式对数高度界，例外仅可能出现在一族固定且可有效列举的有理数域上低亏格曲线的光滑部分。再对亏格一曲线的雅可比簇应用 OpenAI 预印本中的 Tate--Shafarevich 群有限性定理，即得必停的判定算法。本文尚未判定这样的点是否存在。
 \end{abstract}
 \tableofcontents
 
@@ -108,18 +108,16 @@
 \end{theorem}
 
 \begin{theorem}[条件判定]\label{thm:decision}
-除上述 $\Ob$ 外，对 $\Ex$ 中各分量的每条亏格一正规化 $C$，令 $J$ 为其雅可比簇，$m$ 为一个有理超平面截面拉回至 $C$ 后的次数。再假设
-\[
- \Sha(J/\QQ)[p^\infty]\ \text{对每个素数 }p\mid 2m\ \text{均有限。}
-\]
-则存在一个必停算法判定 $S^\circ(\QQ)$ 是否为空。
+假设定理~\ref{thm:height} 中的 $\Ob$ 连同其数值阈值成立。则存在一个必停算法判定 $S^\circ(\QQ)$ 是否为空。
 \end{theorem}
 
-完整的 Birch--Swinnerton-Dyer 猜想中的有限性断言蕴含上述主分量有限性。本文未给出正方形问题的肯定或否定答案。高度界远超实际可枚举的规模。下文的“孤立”只表示不在所述曲线分支内，不含局部拓扑意义。
+亏格一情形用到 OpenAI 于 2026 年 12 月 19 日发布的预印本中的有限性定理 \cite[定理~1.1]{ShaFin}。对 $\Ex$ 中各分量的每条亏格一正规化 $C$，其雅可比簇 $J$ 是 $\QQ$ 上的阿贝尔簇。因此即使 $C$ 没有有理点，$\Sha(J/\QQ)$ 也有限。第~\ref{sec:decision} 节所需的主部有限性由此得到，无需假设 Birch--Swinnerton-Dyer 猜想成立。
+
+本文未给出正方形问题的肯定或否定答案。高度界远超实际可枚举的规模。下文的“孤立”只表示不在所述曲线分支内，不含局部拓扑意义。
 
 Corvaja、Turchet 与 Zannier 在 \cite[第 6 节，特别是命题 23]{CTZ} 中研究了到四个给定点的距离曲面，并由 Bombieri--Lang 猜想推出其有理点不稠密。仅有不稠密性，仍不能确定孤立点的位置或包含这些点的曲线的算术性质。针对正方形，本文寻求一份固定的有限几何曲线名单，并在其中有理定义曲线的光滑部分之外给出数值界。
 
-\paragraph{方法与来源} Witt 射流、算术阻碍以及投影后比较接触计数的思路来自预印本 \cite{Vojta,ABC}。我们将指定的阻碍命题和显式阈值作为假设，未独立核验该预印本的完整证明。本文给出几何论证、到 $\Ob$ 的归约和高度常数的推导，不需要另行假设有效例外集定理。
+\paragraph{方法与来源} Witt 射流、算术阻碍以及投影后比较接触计数的思路来自预印本 \cite{Vojta,ABC}。我们将指定的阻碍命题和显式阈值作为假设，并引用 \cite{ShaFin} 的有限性定理。本文未独立核验这两项外部结果的完整证明。本文给出几何论证、到 $\Ob$ 的归约和高度常数的推导，不需要另行假设有效例外集定理。
 
 关于扭曲 Witt 截面和平移的背景，另见 \cite[TeX 第 6496--6542、6853--7234 行]{Vojta}。同一个辅助截面既可用于几何截交，也给出同时整除恒等式。在算术应用中，我们消去 Witt 分量并控制乘子次数，再用格的短向量得到次数固定、系数相对高度可任意小的方程。这个方程允许随点变化。正规化和方向相反的两个根基计数估计给出高亏格情形下关于方程高度的线性界。其斜率只取决于次数，因而可在最后选取相对高度。
 
@@ -1284,7 +1282,11 @@ C'(N)&=(1+2NL_N)C_0\\
  \Sha(J/\QQ)=
  \ker\!\left(H^1(\QQ,J)\longrightarrow\prod_v H^1(\QQ_v,J)\right).
 \]
-取原曲线的 $m=\deg_{\PP^4}\Gamma$。不包含 $\Gamma$ 的有理超平面拉回到 $C$ 上，给出次数为 $m$ 的有理除子。因此 $m[C]=0$。具体地，取 $P_0\in C(\overline{\QQ})$，在与 $\operatorname{Pic}^1$ 的等同下 $C$ 的余循环为 $\sigma P_0-P_0$。在次数 $m$ 上使用 $mP_0$ 所得余循环为它的 $m$ 倍，而有理除子使此类平凡。
+在 \cite[定理~1.1]{ShaFin} 中取 $k=\QQ$、$A=J$，可知上述核有限，因而它的各个主部也有限。令 $m=\deg_{\PP^4}\Gamma$ 为原曲线的次数。以下两次搜索只用到
+\begin{equation}\label{eq:primary}
+  \#\Sha(J/\QQ)[p^\infty]<\infty \qquad (p\text{ 为素数},\ p\mid 2m).
+\end{equation}
+不包含 $\Gamma$ 的有理超平面拉回到 $C$ 上，给出次数为 $m$ 的有理除子。因此 $m[C]=0$。具体地，取 $P_0\in C(\overline{\QQ})$，在与 $\operatorname{Pic}^1$ 的等同下 $C$ 的余循环为 $\sigma P_0-P_0$。在次数 $m$ 上使用 $mP_0$ 所得余循环为它的 $m$ 倍，而有理除子使此类平凡。
 
 一个 $n$-覆盖 $D\to C$ 是相对于乘 $n$ 映射的 $J$-扭子态射，在 $\overline{\QQ}$ 上相容地选择原点后即为乘 $n$ 映射。若源曲线处处局部可解，其类 $\beta$ 属于 $\Sha(J/\QQ)$，且
 \begin{equation}\label{eq:torsor}
@@ -1296,7 +1298,7 @@ C'(N)&=(1+2NL_N)C_0\\
 \[
                   \Sel^{((2m)^k)}(C)=\varnothing,\qquad k=1,2,\ldots .
 \]
-第 $k$ 步检验下一段有限高度范围内的射影坐标，并完成所示有限下降。若某个局部域上无点，则这些 Selmer 集全空。否则，若 $C(\QQ)=\varnothing$，则 $0\ne[C]\in\Sha(J/\QQ)[m]$。选一个 $p\mid m$，使该类的 $p$ 主分量非零。若 \eqref{eq:torsor} 成立，就有 $mn\beta=0$，所以即使没有整个群有限的假设，$\beta$ 也有主分解。它的 $p$ 主分量必须经乘 $n=(2m)^k$ 后映到 $[C]$ 的非零主分量。但 $k$ 足够大时，这个 $n$ 湮灭整个有限群 $\Sha(J/\QQ)[p^\infty]$。由此矛盾可知某一步必得到空 Selmer 集。若 $m=1$，非零类情形本已不可能。若 $C$ 有有理点，枚举必找到一个。因此第一次搜索在所有情形下均终止，无需 $\Sha$ 的阶的上界。
+第 $k$ 步检验下一段有限高度范围内的射影坐标，并完成所示有限下降。若某个局部域上无点，则这些 Selmer 集全空。否则，若 $C(\QQ)=\varnothing$，则 $0\ne[C]\in\Sha(J/\QQ)[m]$。选一个 $p\mid m$，使该类的 $p$ 主分量非零。若 \eqref{eq:torsor} 成立，就有 $mn\beta=0$，从而 $\beta$ 的阶有限，可作主分解。它的 $p$ 主分量必须经乘 $n=(2m)^k$ 后映到 $[C]$ 的非零主分量。但 $k$ 足够大时，这个 $n$ 湮灭整个有限群 $\Sha(J/\QQ)[p^\infty]$。由此矛盾可知某一步必得到空 Selmer 集。若 $m=1$，非零类情形本已不可能。若 $C$ 有有理点，枚举必找到一个。因此第一次搜索在所有情形下均终止，无需 $\Sha$ 的阶的上界。
 
 \subsection{找到有理点后的开集判断}\label{sec:rank}
 若找到的点属于 $U_C$，此分量直接给出肯定答案。特别地，若删去的集合没有有理点，找到的点必可使用。否则以该点为原点，在 $\QQ$ 上把 $C$ 与 $J$ 等同，同时迁移有限删点集。若已知有理删点，也可立即用作原点。将 $U_C(\QQ)$ 的点搜索与下列检验交织进行
@@ -1309,18 +1311,18 @@ C'(N)&=(1+2NL_N)C_0\\
  \longrightarrow \Sel_{2^k}(J/\QQ)
  \longrightarrow\Sha(J/\QQ)[2^k]\longrightarrow0 .
 \]
-由 Mordell--Weil 定理，若秩为正，左群至少有 $2^k$ 个元素，\eqref{eq:ranktest} 不可能成立。删去有限点后仍有无穷多个有理点，因此搜索会成功。若秩为零，中间群的阶以 $\#J(\QQ)_{\rm tors}\,\#\Sha(J/\QQ)[2^\infty]$ 为上界，依假设有限。因此 \eqref{eq:ranktest} 最终成立，并证明秩为零。
+由 Mordell--Weil 定理，若秩为正，左群至少有 $2^k$ 个元素，\eqref{eq:ranktest} 不可能成立。删去有限点后仍有无穷多个有理点，因此搜索会成功。若秩为零，中间群的阶以 $\#J(\QQ)_{\rm tors}\,\#\Sha(J/\QQ)[2^\infty]$ 为上界，由 \eqref{eq:primary} 知该上界有限。因此 \eqref{eq:ranktest} 最终成立，并证明秩为零。
 
 在此情形列出挠点，例如在整系数短 Weierstrass 模型 $Y^2=X^3+aX+b$ 上应用 Lutz--Nagell 定理。计入单位元及 $Y=0$ 的点。对其余挠点，$X,Y$ 为整数，且 $Y^2$ 整除非零判别式。对各个这样的 $Y$ 解三次方程即得有限候选表。此时一切有理点均为挠点，直接检验每个候选是否在曲线上以及是否被删去即可。这也处理了全部有理点均被排除的可能性。无需计算自由部分的生成元。
 在尚无原点的情形，只需取某个 $p\mid m$ 使 $[C]$ 的 $p$ 主分量非零，即能利用相应的有限性导出矛盾。已有原点后，秩零检验只需二主部。有限性用在终止性证明中，每个固定层的计算使用通常的有限下降。
 
 \begin{proof}[定理~\ref{thm:decision} 的证明]
-计算 \eqref{eq:combine1}--\eqref{eq:combine2}。运行有限盒搜索和有限几何列举，按前述方法检验例外有限集与各开曲线。找到解时返回肯定答案，所有检验完成且未找到解时返回否定答案。两个分支可以交织执行。每个肯定答案都来自 $S^\circ(\QQ)$ 的实际点。定理~\ref{thm:height} 和引理~\ref{lem:box} 保证覆盖每一个解。定理~\ref{thm:geom} 及每条亏格一曲线上的两个必停搜索给出所述假设下的终止性。这证明了条件可判定性。本文尚未穷尽搜索盒或曲线名单。
+计算 \eqref{eq:combine1}--\eqref{eq:combine2}。运行有限盒搜索和有限几何列举，按前述方法检验例外有限集与各开曲线。找到解时返回肯定答案，所有检验完成且未找到解时返回否定答案。两个分支可以交织执行。每个肯定答案都来自 $S^\circ(\QQ)$ 的实际点。定理~\ref{thm:height} 和引理~\ref{lem:box} 保证覆盖每一个解。定理~\ref{thm:geom} 及每条亏格一曲线上的两个必停搜索保证算法在所述阻碍假设下终止。这证明了条件可判定性。本文尚未穷尽搜索盒或曲线名单。
 \end{proof}
 
 
 \subsection{另一条条件推论}\label{sec:short}
-作为对照，下面在另一项外部输入下给出更短的可判定性论证。假设 \cite[TeX 第 252--284 行]{Vojta} 的定理 A，即完整的有效截断 Vojta 不等式，包括对正维簇可以预先指定加法常数的条款。保留定理~\ref{thm:decision} 的主部有限性假设。本段不使用第~\ref{sec:combine} 节的显式高度界。
+作为对照，下面在另一项外部输入下给出更短的可判定性论证。假设 \cite[TeX 第 252--284 行]{Vojta} 的定理 A，即完整的有效截断 Vojta 不等式，包括对正维簇可以预先指定加法常数的条款。对于出现的每条亏格一曲线，仍按第~\ref{sec:torsor} 节的做法，对其雅可比簇应用 \cite[定理~1.1]{ShaFin}。本段不使用第~\ref{sec:combine} 节的显式高度界。
 
 在 $\QQ(\ii)$ 上取 $T=\PP^1\times\PP^1$，以 $D_*$ 表示十条标记线之并。用二以外的通常乘积模型，排除无穷位和二上方的素位。相对于这个数域取次数界一、$A=\OO_T(1,1)$、$\varepsilon=1/2$、加法常数 $-2$。用标准生成单项式，$A$ 与 $K_T+D_*\sim\OO_T(3,3)$ 的高度分别为 $2H$ 和 $6H$。归一化判别式项为 $\tfrac12\log4$。由第~\ref{sec:square} 节的计数，若一个解落在计算出的真闭集以外，就有
 \[
@@ -1333,7 +1335,7 @@ C'(N)&=(1+2NL_N)C_0\\
 \section*{Lean 核验范围}
 配套代码采用 Lean 4.36.0。它证明了实平面问题的等价变换、本原高斯坐标的存在、第~\ref{sec:square} 节的范数平方恒等式、公共分母搜索的正确性和从高度界到搜索盒的推论。它以精确有理数核对维数余量和全部二十九个截交比值，并从几何交数与投影输入推导总次数不等式。高度吸收与例外族有限性的形式化定理在陈述中明确列出假设。其中 \texttt{some\_empty\_level} 证明了无穷次整除的群论障碍，\texttt{small\_order\_iff} 在给定 Selmer 群阶公式下判定秩零，\texttt{runList\_spec} 证明了有限调度的正确性。
 
-最终声明 \texttt{UnitSquare.Reduction.conditional\_decision} 将算术检验与高度归约结合。输入包括分量名单、正规化资料、小高度方程定理、几何下降及上下两个接触估计。Witt 射流和交数构造、预印本的阻碍命题、具体名单的生成、Kummer 正合列和实际下降算法尚未在本项目中形式化。Lean 代码核验了部分证明，未在 \eqref{eq:combine2} 的界上运行判定程序。
+最终声明 \texttt{UnitSquare.Reduction.conditional\_decision} 将算术检验与高度归约结合。输入包括分量名单、正规化资料、小高度方程定理、几何下降及上下两个接触估计。配套 Lean 证明以所需的主部有限性为输入，本项目未形式化或导入 \cite[定理~1.1]{ShaFin} 的证明。Witt 射流和交数构造、预印本的阻碍命题、具体名单的生成、Kummer 正合列和实际下降算法尚未在本项目中形式化。Lean 代码核验了部分证明，未在 \eqref{eq:combine2} 的界上运行判定程序。
 
 \section*{作者贡献与披露}
 第一作者 GPT 是人工智能系统。数学研究及中英文稿件起草主要由 GPT 完成。Zhang Yuchi 提出问题，指导研究重点，并负责后续人工审核。
@@ -1360,6 +1362,11 @@ Springer, 1998.
 \bibitem{ABC}
 OpenAI, \emph{The $abc$ conjecture}, preprint dated December 11, 2026.
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L6291-L6642}{固定版本源码，带标记曲线上的统一高度}。
+
+\bibitem{ShaFin}
+OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields},
+preprint dated December 19, 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L168-L179}{固定版本源码，群的定义与定理~1.1}。
 
 \bibitem{Vojta}
 OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},

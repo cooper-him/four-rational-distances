@@ -54,9 +54,9 @@ the open distance surface is less than $10^{93}$. The proof is unconditional. It
 at forty nodes on a quotient of a product of two genus-five curves and uses a weighted intersection estimate
 for Witt vectors of length $29$. Assuming the one-target obstruction and its numerical thresholds in a
 preprint of OpenAI, we bound the logarithmic height of every solution outside the smooth loci of a fixed,
-effectively enumerable family of such curves over $\QQ$. Assuming also finiteness of specified primary parts
-of Tate--Shafarevich groups, we obtain a terminating decision procedure. We have not run the search to a
-decision.
+effectively enumerable family of such curves over $\QQ$. Applying OpenAI's finiteness theorem for
+Tate--Shafarevich groups to the genus-one Jacobians then gives a terminating decision procedure.
+We have not determined whether such a point exists.
 \end{abstract}
 \tableofcontents
 
@@ -118,16 +118,17 @@ The integer $\Hiso$ is specified by the finite recursions in Section~\ref{sec:co
 \end{theorem}
 
 \begin{theorem}[Conditional decision]\label{thm:decision}
-Assume $\Ob$ as above. For each genus-one normalization $C$ of a component of $\Ex$, let $J$ be its Jacobian
-and $m$ the degree of a rational hyperplane section pulled back to $C$. Suppose also that
-\[
- \Sha(J/\QQ)[p^\infty]\ \text{is finite for every prime }p\mid 2m.
-\]
-Then there is a terminating algorithm deciding whether $S^\circ(\QQ)$ is empty.
+Assume $\Ob$ with the thresholds of Theorem~\ref{thm:height}. Then there is a terminating
+algorithm deciding whether $S^\circ(\QQ)$ is empty.
 \end{theorem}
 
-The indicated primary finiteness follows from the finiteness assertion in the full Birch--Swinnerton-Dyer
-conjecture. We do not determine a yes or no answer for the square. The bound is far beyond enumeration in
+The genus-one step uses the finiteness theorem stated in OpenAI's December 19, 2026 preprint
+\cite[Theorem~1.1]{ShaFin}. For each genus-one normalization $C$ of a component of $\Ex$,
+its Jacobian $J$ is an abelian variety over $\QQ$. Thus $\Sha(J/\QQ)$ is finite, even when
+$C$ has no rational point. This supplies all the primary finiteness needed in
+Section~\ref{sec:decision} without assuming the Birch--Swinnerton-Dyer conjecture.
+
+We do not determine a yes or no answer for the square. The bound is far beyond enumeration in
 practice. We use \emph{isolated} only for points outside the stated curve alternative, without any
 implication concerning local topology.
 
@@ -139,7 +140,8 @@ of geometric curves and a numerical bound off their smooth rational parts.
 
 \paragraph{Method and provenance.} The use of Witt jets, the arithmetic obstruction and the comparison of
 contacts after projection are motivated by the preprints \cite{Vojta,ABC}. We take the indicated obstruction
-with explicit thresholds as a hypothesis. We have not independently verified the full preprint. We give the
+with explicit thresholds as a hypothesis and cite the finiteness theorem of \cite{ShaFin}.
+We have not independently verified the full proofs of these two results. We give the
 geometric argument, the reductions to $\Ob$ and the height calculations here. No effective exceptional-set
 theorem is required.
 
@@ -2062,7 +2064,13 @@ Recall that $C$ is a torsor under $J$ with class $[C]\in H^1(\QQ,J)$. Write
  \Sha(J/\QQ)=
  \ker\!\left(H^1(\QQ,J)\longrightarrow\prod_v H^1(\QQ_v,J)\right).
 \]
-Take $m=\deg_{\PP^4}\Gamma$ for the original curve. A rational hyperplane not containing $\Gamma$ pulls back
+Applying \cite[Theorem~1.1]{ShaFin} with $k=\QQ$ and $A=J$ gives finiteness of this kernel.
+In particular, every primary subgroup is finite. Writing $m=\deg_{\PP^4}\Gamma$ for the
+degree of the original curve, we need only the following special cases for the two searches
+\begin{equation}\label{eq:primary}
+  \#\Sha(J/\QQ)[p^\infty]<\infty \qquad (p\text{ prime},\ p\mid 2m).
+\end{equation}
+A rational hyperplane not containing $\Gamma$ pulls back
 to a rational divisor of degree $m$ on $C$. Hence $m[C]=0$. In detail, with $P_0\in C(\overline{\QQ})$ the
 cocycle for $C$ is $\sigma P_0-P_0$ under the identification with $\operatorname{Pic}^1$. In degree $m$ the
 cocycle using $mP_0$ is $m$ times this cocycle, and the rational divisor trivializes it.
@@ -2087,8 +2095,8 @@ Interleave enumeration of $C(\QQ)$ with the tests
 At stage $k$ test another finite height range of projective coordinates and complete the indicated finite
 descent. If any local field has no point, every such Selmer set is empty. Otherwise, if $C(\QQ)=\varnothing$,
 then $0\ne[C]\in\Sha(J/\QQ)[m]$. Choose a prime $p\mid m$ where its primary component is nonzero. Equation
-\eqref{eq:torsor} would imply $mn\beta=0$, so $\beta$ has a primary decomposition even without a global
-finiteness assumption. Its $p$-component would have to map by $n=(2m)^k$ to the nonzero component of $[C]$.
+\eqref{eq:torsor} would imply $mn\beta=0$, so $\beta$ has finite order and decomposes into primary components.
+Its $p$-component would have to map by $n=(2m)^k$ to the nonzero component of $[C]$.
 For sufficiently large $k$, multiplication by this $n$ kills all of the finite group $\Sha(J/\QQ)[p^\infty]$.
 This contradiction forces an empty Selmer set at some stage. For $m=1$ the nonzero class case is already
 impossible. If $C$ has a rational point the enumeration finds one. Thus the first search terminates in all
@@ -2111,7 +2119,7 @@ The Kummer sequence and the definition of the local conditions give \cite{Silver
 By Mordell--Weil, if the rank is positive, the left group has at least $2^k$ elements and \eqref{eq:ranktest}
 never holds. Infinitely many rational points then remain after finitely many deletions, so search succeeds.
 If the rank is zero the middle order is bounded by $\#J(\QQ)_{\rm tors}\,\#\Sha(J/\QQ)[2^\infty]$, finite by
-hypothesis. Thus \eqref{eq:ranktest} eventually holds and certifies rank zero.
+\eqref{eq:primary}. Thus \eqref{eq:ranktest} eventually holds and certifies rank zero.
 
 In that case list the torsion, for instance on an integral short Weierstrass model $Y^2=X^3+aX+b$ by
 Lutz--Nagell. Include the identity and the roots with $Y=0$. For the other torsion points $X,Y$ are integral
@@ -2130,7 +2138,7 @@ testing the exceptional finite sets and the open curves as above. Return a posit
 negative answer when all tests have finished without a hit. One may interleave the two branches. Every
 positive answer comes from an actual point of $S^\circ(\QQ)$. Theorem~\ref{thm:height} and
 Lemma~\ref{lem:box} ensure that every solution is covered. Theorem~\ref{thm:geom} and the two terminating
-searches on each genus-one curve prove termination under the stated hypotheses. This is a proof of
+searches on each genus-one curve prove termination under the stated obstruction hypothesis. This is a proof of
 conditional decidability. Neither the box nor the curve list has been exhausted here.
 \end{proof}
 
@@ -2140,7 +2148,8 @@ For comparison we give a shorter deduction of decidability under a different
 external input. Assume the full effective truncated Vojta inequality,
 Theorem~A of \cite[TeX lines 252--284]{Vojta}, including the permission to
 prescribe the additive constant on a positive-dimensional variety.
-Keep the same primary finiteness assumption as in Theorem~\ref{thm:decision}.
+For every genus-one curve that arises, apply \cite[Theorem~1.1]{ShaFin} to its Jacobian
+as in Section~\ref{sec:torsor}.
 This argument does not use the explicit height bound of Section~\ref{sec:combine}.
 
 On $T=\PP^1\times\PP^1$ over $\QQ(\ii)$ let $D_*$ be the union of the ten
@@ -2190,6 +2199,8 @@ The final declaration \texttt{UnitSquare.Reduction.conditional\_decision}
 combines these arithmetic tests with the height reduction. It takes the
 component list and normalization data as inputs, together with the small
 equation theorem, the geometric descent and the two contact estimates.
+The Lean proofs take the required primary finiteness as input. This project does not
+formalize or import the proof of \cite[Theorem~1.1]{ShaFin}.
 The Witt-jet and intersection constructions, the preprint obstruction,
 the construction of this list, the Kummer exact sequence and the actual
 descent algorithms have not been formalized here. The Lean library therefore
@@ -2202,6 +2213,8 @@ research and drafted the manuscript in both languages. Zhang Yuchi proposed the 
 priorities and is responsible for subsequent human review.
 
 \begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
 
 \bibitem{BDS}
 J.~B\"ohm, W.~Decker and M.~Schulze,
@@ -2223,6 +2236,11 @@ Springer, 1998.
 \bibitem{ABC}
 OpenAI, \emph{The $abc$ conjecture}, preprint dated December 11, 2026.
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L6291-L6642}{Archived source, uniform heights on marked curves}.
+
+\bibitem{ShaFin}
+OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields},
+preprint dated December 19, 2026.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L168-L179}{Archived source, definition and Theorem~1.1}.
 
 \bibitem{Vojta}
 OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
